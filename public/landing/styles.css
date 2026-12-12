@@ -360,24 +360,31 @@ nav{
 }
 
 .language-selector {
-  display: flex;
-  align-items: center;
-  gap: 0.3em;
-}
-
-.language-selector a {
+  min-width: 6.4em;
+  height: 32px;
+  padding: 0 2.5em 0 1em;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0.8em;
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: rgba(17, 22, 30, 0.92);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%23ffffff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9em center;
   color: var(--text-color);
-  text-decoration: none;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 0.5em;
-  padding: 0.5em 0.6em;
-  font-size: 1.3em;
+  font-size: 1.2em;
+  line-height: 1;
+  cursor: pointer;
 }
 
-.language-selector a[aria-current="page"] {
-  color: #0a0a0f;
-  background: var(--primary-color);
-  border-color: var(--primary-color);
+.language-selector:focus-visible {
+  outline: 2px solid var(--primary-color);
+  outline-offset: 2px;
+}
+
+.language-selector option {
+  background: #11161e;
+  color: var(--text-color);
 }
 
 .language-notice {

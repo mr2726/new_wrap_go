@@ -58,12 +58,11 @@
                         <li><a href="#contact" data-i18n="nav.contact">Կապ</a></li>
                     </ul>
                     <div class="nav-cta">
-                        <div class="language-selector" role="group" aria-label="Լեզու" data-i18n-aria-label="nav.language">
-                            <span class="sr-only" data-i18n="nav.language">Լեզու</span>
-                            <a href="/" lang="en" hreflang="en" data-language-link="en">EN</a>
-                            <a href="/landing/am/index.html" lang="hy" hreflang="hy" data-language-link="am" aria-current="page">AM</a>
-                            <a href="/landing/ru/index.html" lang="ru" hreflang="ru" data-language-link="ru">RU</a>
-                        </div>
+                        <select class="language-selector" aria-label="Լեզու" data-i18n-aria-label="nav.language" data-language-select>
+                            <option value="en">EN</option>
+                            <option value="am" selected>AM</option>
+                            <option value="ru">RU</option>
+                        </select>
                         <span id="language-notice" class="language-notice" role="status" data-i18n="nav.loadError" hidden>Չհաջողվեց բեռնել թարգմանությունները։ Խնդրում ենք կրկին փորձել։</span>
                         <a href="/app?view=signin" class="cta-link" data-i18n="nav.login">Մուտք</a>
                         <a href="/app?view=signup" class="contact-submit cta" data-i18n="nav.getStarted">Սկսել</a>

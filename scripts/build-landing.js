@@ -65,8 +65,8 @@ function render(template, language, translations, english, origin) {
     if (!pattern.test(html)) throw new Error(`Missing landing metadata: ${pattern}`);
     html = html.replace(pattern, () => replacement);
   });
-  html = html.replace(/data-language-link="(en|am|ru)"(?: aria-current="page")?/g,
-    (match, key) => `data-language-link="${key}"${key === language ? ' aria-current="page"' : ''}`);
+  html = html.replace(/<option value="(en|am|ru)"(?: selected)?>/g,
+    (match, key) => `<option value="${key}"${key === language ? ' selected' : ''}>`);
 
   const alternates = origin ? [
     ['en', pages.en.url], ['hy', pages.am.url], ['ru', pages.ru.url], ['x-default', pages.en.url]

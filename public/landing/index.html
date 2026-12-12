@@ -58,12 +58,11 @@
                         <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
                     </ul>
                     <div class="nav-cta">
-                        <div class="language-selector" role="group" aria-label="Language" data-i18n-aria-label="nav.language">
-                            <span class="sr-only" data-i18n="nav.language">Language</span>
-                            <a href="/" lang="en" hreflang="en" data-language-link="en" aria-current="page">EN</a>
-                            <a href="/landing/am/index.html" lang="hy" hreflang="hy" data-language-link="am">AM</a>
-                            <a href="/landing/ru/index.html" lang="ru" hreflang="ru" data-language-link="ru">RU</a>
-                        </div>
+                        <select class="language-selector" aria-label="Language" data-i18n-aria-label="nav.language" data-language-select>
+                            <option value="en" selected>EN</option>
+                            <option value="am">AM</option>
+                            <option value="ru">RU</option>
+                        </select>
                         <span id="language-notice" class="language-notice" role="status" data-i18n="nav.loadError" hidden>Language could not be loaded. Please try again.</span>
                         <a href="/app?view=signin" class="cta-link" data-i18n="nav.login">Login</a>
                         <a href="/app?view=signup" class="contact-submit cta" data-i18n="nav.getStarted">Get Started</a>

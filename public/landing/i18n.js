@@ -5,6 +5,20 @@
     const notice = document.getElementById('language-notice');
     const cache = {};
     const currentLanguage = document.documentElement.dataset.language;
+    const languageSelect = document.querySelector('[data-language-select]');
+    const languagePaths = {
+        en: '/',
+        am: '/landing/am/index.html',
+        ru: '/landing/ru/index.html'
+    };
+
+    if (languageSelect) {
+        languageSelect.value = currentLanguage;
+        languageSelect.addEventListener('change', () => {
+            const destination = languagePaths[languageSelect.value];
+            if (destination) window.location.assign(destination);
+        });
+    }
 
     function valueAt(data, key) {
         return key.split('.').reduce((value, part) => value && value[part], data);
