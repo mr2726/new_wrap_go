@@ -24,7 +24,7 @@ function Singin({data, setPage}) {
         const initialState = Object.fromEntries(
             data.inputs.map(input => [input.name, ""])
         );
-        setFormData(initialState);
+        setFormData(prev => ({ ...initialState, ...prev }));
     }, [data]);
 
     // Автоматический вход, если есть сессия

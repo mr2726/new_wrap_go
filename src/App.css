@@ -5536,6 +5536,13 @@ select option{
   gap: 0.9em;
 }
 
+.fleet__table td:nth-child(2) .plate {
+  width: max-content;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .table_img {
   width: 42px;
   height: 42px;
@@ -6127,6 +6134,12 @@ select option{
   position: fixed;
   left: 0;
   top: 0;
+}
+
+.mobile-sidebar-toggle,
+.mobile-sidebar-close,
+.mobile-sidebar-overlay {
+  display: none;
 }
 
 /* ==========================================================================
@@ -7024,4 +7037,1320 @@ select option{
         min-width: 70px;
     }
 
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS (<= 768px & <= 480px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  body {
+    font-size: 9px;
+  }
+
+  /* Layout & Sidebar */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 280px;
+    height: 100dvh;
+    margin-right: 0;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 200;
+  }
+
+  .sidebar--open,
+  .sidebar.open {
+    transform: translateX(0);
+  }
+
+  .content {
+    flex-direction: column;
+    margin-left: 0;
+    width: 100%;
+    padding: 1.5em 0;
+  }
+
+  .content--live-map {
+    height: 100dvh;
+    padding: 0;
+  }
+
+  /* Auth & Signup */
+  .signup {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 100dvh;
+  }
+
+  .signup_content_container,
+  .singup_content_container__bg,
+  .signup_form {
+    width: 100%;
+    height: auto;
+    min-height: auto;
+  }
+
+  .signup_content_container {
+    padding: 4em 2em 2em;
+  }
+
+  .signup_content_container__content,
+  .signup_form {
+    padding: 0 2em 3em;
+  }
+
+  .signup_content_container__title {
+    font-size: 4em;
+  }
+
+  .signin__content {
+    width: 100%;
+    max-width: 460px;
+    padding: 0 2em;
+  }
+
+  .terms__block {
+    width: 100%;
+    padding: 0 2em;
+    flex-wrap: wrap;
+    gap: 1.5em;
+  }
+
+  .terms__content {
+    flex-direction: column;
+    margin-top: 3em;
+    gap: 2em;
+  }
+
+  .terms__content--links {
+    width: 100%;
+    margin-right: 0;
+  }
+
+  .terms__content--links--fix {
+    position: static;
+  }
+
+  /* Overview */
+  .overview {
+    padding: 0 1.6em;
+  }
+
+  .overview__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2em;
+  }
+
+  .overview__header--button {
+    width: 100%;
+  }
+
+  .overview__content_blocks {
+    flex-direction: column;
+    gap: 1.2em;
+  }
+
+  .overview__content_blocks--block {
+    width: 100%;
+    height: auto;
+    min-height: 12em;
+  }
+
+  .overview__budget {
+    flex-direction: column;
+    gap: 1.6em;
+  }
+
+  .budget,
+  .chart,
+  .campaigns {
+    width: 100%;
+  }
+
+  .budget:hover,
+  .overview__content_blocks--block:hover {
+    transform: none;
+  }
+
+  .campaigns {
+    overflow-x: auto;
+  }
+
+  .campaigns__table {
+    min-width: 520px;
+  }
+
+  /* Campaign & Builder */
+  .campaign {
+    padding: 0 1.4em;
+  }
+
+  .campaign__content--content,
+  .campaign__settings,
+  .settings {
+    flex-direction: column;
+    padding-right: 0;
+    gap: 1.5em;
+  }
+
+  .campaign__content--content--blocks {
+    width: 100%;
+    flex-direction: column;
+    gap: 1.2em;
+  }
+
+  .campaign__content--content--block {
+    margin-left: 0;
+  }
+
+  .campaign__builder {
+    position: static;
+    width: 100%;
+  }
+
+  .grid {
+    width: 100%;
+    grid-template-columns: 1fr;
+  }
+
+  .draganddrop {
+    width: 100%;
+    margin: 0;
+    height: 220px;
+  }
+
+  .inputandlable {
+    margin-left: 0;
+  }
+
+  /* Analytics */
+  .analitics {
+    padding: 0 1.4em;
+  }
+
+  .analitics_switcher {
+    overflow-x: auto;
+    white-space: nowrap;
+    padding-bottom: 0.5em;
+  }
+
+  .analitics_chart__block {
+    flex-direction: column;
+    gap: 1.5em;
+  }
+
+  .analitics__chart__block--data {
+    width: 100%;
+    height: auto;
+    min-height: 24em;
+  }
+
+  /* Settings & Billing */
+  .settings {
+    padding-left: 0;
+    padding: 0 1.4em;
+  }
+
+  .settings__content {
+    flex-direction: column;
+    gap: 1.5em;
+  }
+
+  .settings__menu {
+    width: 100%;
+  }
+
+  .settings__main {
+    margin-left: 0;
+  }
+
+  .change-image__content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+  }
+
+  .current__campaign__billing,
+  .billing__main_content,
+  .tax_info,
+  .account__balance,
+  .addfounds__methods,
+  .changePassword {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1.2em;
+  }
+
+  .billing__notes {
+    margin-right: 0;
+  }
+
+  .billing__sidebar,
+  .addfounds__method {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .invoice-history {
+    overflow-x: auto;
+  }
+
+  .invoice-history__head,
+  .invoice-history__row {
+    min-width: 680px;
+  }
+
+  /* Contact */
+  .contact {
+    height: auto;
+    min-height: 100dvh;
+    padding: 2em 1.4em;
+  }
+
+  .contact__header--title {
+    font-size: 3.4em;
+  }
+
+  .contact__content {
+    flex-direction: column;
+    gap: 1.5em;
+  }
+
+  .contact__content--form,
+  .contact__content--info {
+    width: 100%;
+  }
+
+  .contact__content--info__item--email {
+    font-size: 1.5em;
+    word-break: break-word;
+  }
+
+  /* Contracts & Profile & Fleet */
+  .contracts,
+  .Profile,
+  .fleet__content,
+  .fleet-billing {
+    margin-top: 6.5em;
+    padding: 1.2em;
+  }
+
+  .contracts__block {
+    flex-direction: column;
+  }
+
+  .contracts__block > div:first-child {
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .contracts__block--image {
+    width: 100%;
+    height: 180px;
+  }
+
+  .contracts__block--details--company_info .company__logo {
+    flex-shrink: 0;
+  }
+
+  .contracts__block .contract__name {
+    font-size: 13px;
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
+
+  .contracts__block .contact__details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .contracts__block .contract__details--block {
+    min-width: 0;
+    align-items: flex-start;
+  }
+
+  .contracts__block .contract__details--block svg {
+    flex-shrink: 0;
+  }
+
+  .contracts__block .contract__details--block p {
+    font-size: 14px;
+  }
+
+  .contracts__block .contract__details--block p:first-child {
+    font-size: 12px;
+  }
+
+  .contracts__block--details--actions {
+    width: 100%;
+    border-left: none;
+    border-top: 1px solid rgba(72, 96, 127, 0.3);
+  }
+
+  .contracts__block--details--actions__header--title {
+    font-size: 12px;
+  }
+
+  .contracts__block--details--actions .title__details {
+    flex-wrap: wrap;
+  }
+
+  .contracts__block--details--actions--button {
+    min-height: 44px;
+  }
+
+  .profile_content {
+    flex-direction: column;
+    gap: 1em;
+  }
+
+  .profile__block {
+    width: 100%;
+    margin-top: 0;
+  }
+
+  .profile__block--item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6em;
+  }
+
+  .editable_input {
+    width: 100%;
+  }
+
+  .fleet__table {
+    overflow-x: auto;
+  }
+
+  .vdp-modal {
+    padding: 1.6em;
+    max-height: 90dvh;
+  }
+
+  .vdp-modal__stats {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1em;
+  }
+
+  .vdp-modal__stat-divider {
+    width: 100%;
+    height: 1px;
+  }
+
+  .vdp-table__head,
+  .vdp-table__row {
+    min-width: 560px;
+  }
+
+  .modal__content,
+  .profile-modal__content,
+  .add-driver-form___block,
+  .profile__block__change--content {
+    width: calc(100vw - 2em);
+    max-width: 440px;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 8.5px;
+  }
+
+  .signup_content_container__title {
+    font-size: 3.4em;
+  }
+
+  .content__title {
+    font-size: 2.4em;
+  }
+
+  .card-form__row,
+  .invoice-drawer__footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   MOBILE RESPONSIVENESS AUDIT (360px-768px)
+   Last layer: overrides the earlier narrow-screen rules without changing
+   desktop layout.
+   ========================================================================== */
+@media (max-width: 768px) {
+  html,
+  body,
+  #root,
+  .App {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  body {
+    min-width: 0;
+    overflow-x: hidden;
+    font-size: 10px;
+  }
+
+  .App,
+  .App *,
+  .App *::before,
+  .App *::after {
+    min-width: 0;
+  }
+
+  img,
+  svg,
+  canvas,
+  video {
+    max-width: 100%;
+  }
+
+  p,
+  span,
+  a,
+  label,
+  h1,
+  h2,
+  h3,
+  h4,
+  td,
+  th,
+  .description,
+  .title {
+    overflow-wrap: anywhere;
+  }
+
+  .signup,
+  .singin,
+  .contact,
+  .landing,
+  .fleat-signup,
+  .fleet-signup {
+    min-height: 100dvh;
+    height: auto;
+  }
+
+  .signup_content_container,
+  .singup_content_container__bg,
+  .fleet-signup,
+  .fleet-signup__content,
+  .signin__content,
+  .terms__block,
+  .content,
+  .overview,
+  .campaign,
+  .analitics,
+  .settings,
+  .billing,
+  .contact,
+  .contracts,
+  .Profile,
+  .fleet__content,
+  .fleet-billing {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .mobile-sidebar-toggle {
+    display: flex;
+    position: fixed;
+    top: 1.2em;
+    left: 1.2em;
+    z-index: 190;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    background: var(--block-bg);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .mobile-sidebar-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--text-color);
+  }
+
+  .mobile-sidebar-close {
+    display: flex;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--input-border);
+    border-radius: 12px;
+    background: var(--background-color);
+    color: var(--text-color);
+    align-items: center;
+    justify-content: center;
+    font-size: 2.8em;
+    line-height: 1;
+  }
+
+  .mobile-sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 199;
+    border: 0;
+    background: rgba(0, 0, 0, 0.58);
+  }
+
+  .sidebar {
+    width: min(280px, 82vw);
+    max-width: none;
+    height: 100dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 1.2em 1.6em;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sidebar__header {
+    gap: 0.8em;
+  }
+
+  .sidebar__header .logo {
+    flex-shrink: 0;
+  }
+
+  .sidebar__header .lang-selector {
+    margin-left: auto;
+  }
+
+  .sidebar__links--space {
+    flex: 1 0 auto;
+    height: auto;
+    min-height: 0;
+    bottom: 0;
+  }
+
+  .sidebar__links {
+    margin-top: 1em;
+  }
+
+  .sidebar__links li {
+    margin-top: 0;
+  }
+
+  .sidebar__settings_links {
+    margin-top: 1em;
+  }
+
+  .sidebar__links li,
+  .sidebar__settings_links li,
+  .menu__item,
+  .logout,
+  .cta,
+  .tax__button,
+  .change-image__button,
+  .quick-amount-btn,
+  .contracts__filter--button,
+  .fleet-billing__cta-btn,
+  .fleet-billing__ghost-btn,
+  .fleet-billing__ghost-btn--small {
+    min-height: 44px;
+  }
+
+  input,
+  textarea,
+  select,
+  .signup_form__form--input,
+  .profile-modal__input,
+  .editable_input {
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .content {
+    margin-left: 0;
+  }
+
+  .content--live-map,
+  .add-driver-form,
+  .profile-modal {
+    height: 100dvh;
+  }
+
+  .overview,
+  .campaign,
+  .analitics,
+  .settings,
+  .contracts,
+  .Profile,
+  .fleet__content,
+  .fleet-billing {
+    padding-left: 1.4em;
+    padding-right: 1.4em;
+  }
+
+  .top-menu {
+    min-height: 72px;
+    height: auto;
+    padding: 0.8em 1.2em;
+    align-items: center;
+  }
+
+  .top-menu .logo {
+    flex: 0 0 auto;
+  }
+
+  .top-menu > div:last-child {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.6em !important;
+  }
+
+  .top-menu .menu {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .top-menu .menu::-webkit-scrollbar,
+  .analitics_switcher::-webkit-scrollbar,
+  .campaigns::-webkit-scrollbar,
+  .invoice-history::-webkit-scrollbar,
+  .fleet__table::-webkit-scrollbar,
+  .fleet-billing__table-wrap::-webkit-scrollbar,
+  .vdp-modal__list::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .fleet__content,
+  .fleet-billing,
+  .contracts,
+  .Profile {
+    margin-top: 7.2em;
+  }
+
+  .DashInfo,
+  .fleet__controls,
+  .contracts_filter_btns,
+  .profile_content,
+  .current__campaign__billing,
+  .billing__main_content,
+  .tax_info,
+  .account__balance,
+  .addfounds__methods,
+  .payment-methods,
+  .settings__content,
+  .change-image__content,
+  .analitics_chart__block,
+  .overview__budget,
+  .campaign__content--content,
+  .campaign__settings,
+  .contact__content,
+  .contracts__block,
+  .profile__block--item,
+  .fleet-billing__header,
+  .fleet-billing__panel-header-row,
+  .fleet-billing__actions,
+  .fleet-billing__filters {
+    min-width: 0;
+  }
+
+  .DashInfo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .DashInfo > *,
+  .overview__content_blocks--block,
+  .budget,
+  .chart,
+  .campaigns,
+  .analitics__chart__block--data,
+  .settings__menu,
+  .settings__main,
+  .billing__sidebar,
+  .addfounds__method,
+  .contact__content--form,
+  .contact__content--info,
+  .profile__block,
+  .contracts__block--main,
+  .contracts__block--details--actions,
+  .fleet-billing__stats-card,
+  .fleet-billing__main-card,
+  .fleet-billing__side-card {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .fleet-billing__stats-grid,
+  .fleet-billing__main-grid,
+  .fleet-billing__method-picker,
+  .card-form__row,
+  .payment-methods,
+  .addfounds__methods,
+  .analitics_chart__block,
+  .overview__budget,
+  .campaign__content--content,
+  .campaign__settings,
+  .settings__content,
+  .billing__main_content,
+  .contact__content,
+  .contracts__block,
+  .profile_content {
+    grid-template-columns: 1fr;
+  }
+
+  .campaigns,
+  .invoice-history,
+  .fleet__table,
+  .fleet-billing__table-wrap,
+  .campaign-table,
+  .table-wrapper,
+  .overflow-table {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+  }
+
+  .campaigns__table,
+  .invoice-history__head,
+  .invoice-history__row,
+  .fleet-billing__table,
+  .fleet__table table,
+  .vdp-table__head,
+  .vdp-table__row {
+    min-width: max-content;
+  }
+
+  .campaigns__table {
+    width: 520px;
+  }
+
+  .invoice-history__head,
+  .invoice-history__row {
+    width: 680px;
+  }
+
+  .fleet-billing__table {
+    min-width: 720px;
+  }
+
+  .fleet__table table {
+    min-width: 1040px;
+  }
+
+  .vdp-modal,
+  .profile-modal__content,
+  .modal__content,
+  .security-modal,
+  .add-driver-form___block,
+  .profile__block__change--content,
+  .fleet-billing__modal,
+  .topup-result-modal {
+    width: calc(100vw - 2em);
+    max-width: calc(100vw - 2em);
+    max-height: calc(100dvh - 2em);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .modal,
+  .profile-modal,
+  .fleet-billing__modal-overlay,
+  .add-driver-form {
+    padding: 1em;
+  }
+
+  .invoice-drawer,
+  .driver-drawer,
+  .contract__details--popup,
+  .modal-content {
+    width: 100%;
+    max-width: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+
+  .invoice-drawer__footer,
+  .security-modal__actions,
+  .add_form__actions,
+  .invite_code_actions,
+  .contract__details--actions,
+  .contracts__block--details--actions,
+  .profile__block__change--actions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .security-modal__button,
+  .add_form__actions button,
+  .invite_code_actions button,
+  .contract__details--actions button,
+  .profile__block__change--actions button {
+    width: 100%;
+  }
+
+  .custom-select__dropdown {
+    max-height: min(220px, 40dvh);
+  }
+
+  .contract__details--popup,
+  .modal-content,
+  .invoice-drawer,
+  .driver-drawer {
+    padding: 1.6em;
+  }
+
+  .grid,
+  .draganddrop,
+  .inputandlable,
+  .campaign__builder {
+    width: 100%;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    font-size: 9.5px;
+  }
+
+  .sidebar {
+    width: 88vw;
+  }
+
+  .top-menu {
+    flex-wrap: wrap;
+  }
+
+  .top-menu .menu {
+    order: 3;
+    width: 100%;
+  }
+
+  .top-menu > div:last-child {
+    margin-left: auto;
+  }
+
+  .DashInfo {
+    grid-template-columns: 1fr;
+  }
+
+  .overview,
+  .campaign,
+  .analitics,
+  .settings,
+  .contracts,
+  .Profile,
+  .fleet__content,
+  .fleet-billing {
+    padding-left: 1.2em;
+    padding-right: 1.2em;
+  }
+
+  .overview__header,
+  .fleet-dashboard__header,
+  .contracts__header,
+  .profile-header,
+  .fleet-billing__header,
+  .fleet-billing__panel-header-row {
+    gap: 1em;
+  }
+
+  .overview__header--button,
+  .fleet__controls,
+  .fleet__controls .cta,
+  .contracts_filter_btns,
+  .contracts__filter--button,
+  .quick-buttons,
+  .quick-amount-btn,
+  .fleet-billing__actions,
+  .fleet-billing__filters,
+  .payment-methods,
+  .addfounds__methods {
+    width: 100%;
+  }
+
+  .fleet__controls {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fleet__controls .cta {
+    margin-right: 0 !important;
+  }
+
+  .contracts_filter_btns {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .contracts__filter--button {
+    padding-left: 0.4em;
+    padding-right: 0.4em;
+  }
+
+  .quick-buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .quick-amount-btn {
+    min-width: 0;
+  }
+
+  .profile-card__header,
+  .profile-card__form-actions,
+  .profile-card__phone-row,
+  .security-card__row,
+  .notification__item,
+  .tax_info__info,
+  .method-info-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .profile-card__phone-row,
+  .profile-card__form-actions {
+    width: 100%;
+  }
+
+  .profile-card__phone-row > *,
+  .profile-card__form-actions > * {
+    width: 100%;
+  }
+
+  .popup__title {
+    align-items: flex-start;
+  }
+
+  .popup__title h2,
+  .popup__title p {
+    white-space: normal;
+  }
+
+  .vdp-modal__stats {
+    width: 100%;
+  }
+
+  .vdp-modal__stat {
+    width: 100%;
+  }
+
+  .landing__panel,
+  .landing__dashboard,
+  .landing__card,
+  .landing__cta,
+  .signup_content_container,
+  .signup_content_container__content,
+  .signup_form {
+    padding-left: 1.4em;
+    padding-right: 1.4em;
+  }
+
+  .signup_content_container__title {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 768px) {
+  .singin {
+    justify-content: flex-start;
+    padding: 60px 0 24px;
+  }
+
+  .signin__content {
+    flex-shrink: 0;
+    margin: auto 0;
+  }
+
+  .content:not(.content--live-map) .mobile-sidebar-toggle {
+    position: static;
+    flex: 0 0 44px;
+    margin: 0 1.4em 1em;
+  }
+
+  .content--live-map .map-page {
+    height: 100dvh;
+  }
+
+  .content--live-map .switch__mode__button {
+    top: 1.2em;
+    left: calc(1.2em + 56px);
+    z-index: 100;
+    padding: 0;
+  }
+
+  .content--live-map .switch__mode__button button {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .top-menu {
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.4em;
+  }
+
+  .top-menu .menu {
+    order: 3;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    width: 100%;
+    overflow: visible;
+  }
+
+  .top-menu .menu li {
+    min-width: 0;
+  }
+
+  .top-menu .menu__item {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.35em 0.25em;
+    font-size: 13px;
+    line-height: 1.2;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .fleet__content,
+  .fleet-billing,
+  .contracts,
+  .Profile {
+    margin-top: 0;
+  }
+
+  .fleet-billing,
+  .contracts,
+  .Profile {
+    padding-top: 0;
+  }
+
+  .fleet-billing > .top-menu,
+  .contracts > .top-menu,
+  .Profile > .top-menu {
+    width: auto;
+    margin: 0 -1.4em 1.4em;
+  }
+
+  .fleet-billing .dashboard__content {
+    padding: 0;
+  }
+
+  .fleet__controls {
+    display: flex;
+    flex-direction: row;
+    gap: 0.6em;
+  }
+
+  .fleet__controls .cta {
+    flex: 1 1 0;
+    width: auto;
+    min-height: 44px;
+    margin-right: 0 !important;
+    padding: 0.5em;
+    font-size: 1.3em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .fleet__table table {
+    font-size: 1.2em;
+  }
+
+  .fleet__table table thead th,
+  .fleet__table table td {
+    padding: 0.8em;
+  }
+
+  .fleet__table .table_img {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+@media (max-width: 480px) {
+  .fleet-billing > .top-menu,
+  .contracts > .top-menu,
+  .Profile > .top-menu {
+    margin-left: -1.2em;
+    margin-right: -1.2em;
+  }
+}
+
+@media (max-width: 768px) {
+  .signup_form__terms {
+    align-items: flex-start;
+    gap: 0.8em;
+  }
+
+  .signup_form__checkbox {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    min-height: 18px;
+    margin: 3px 0 0;
+  }
+
+  .signup_form__terms--label.row {
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    line-height: 1.5;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  .signup_form__terms--label p {
+    display: inline;
+    margin: 0;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: normal;
+  }
+
+  .lang-selector__dropdown {
+    left: auto;
+    right: 0;
+    width: max-content;
+    min-width: 160px;
+    max-width: calc(100vw - 16px);
+  }
+
+  .lang-selector__item {
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .lang-selector__item-code,
+  .lang-selector__item-dot {
+    flex-shrink: 0;
+  }
+
+  .lang-selector__item-name {
+    flex: 1 0 auto;
+    min-width: max-content;
+    white-space: nowrap;
+  }
+
+  .lang-selector--sidebar .lang-selector__dropdown {
+    left: auto;
+    right: 0;
+    width: max-content;
+  }
+}
+
+@media (max-width: 768px) {
+  .fleet__table table {
+    white-space: normal;
+  }
+
+  .fleet__table th,
+  .fleet__table td,
+  .fleet__table td p,
+  .fleet__table td span {
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  .fleet__table th:first-child,
+  .fleet__table td:first-child {
+    min-width: 145px;
+  }
+
+  .fleet__table th:nth-child(2),
+  .fleet__table td:nth-child(2) {
+    min-width: 190px;
+  }
+
+  .fleet__table th:nth-child(4),
+  .fleet__table td:nth-child(4) {
+    min-width: 190px;
+  }
+
+  .fleet__table th:nth-child(5),
+  .fleet__table td:nth-child(5) {
+    min-width: 130px;
+  }
+
+  .fleet__table th:nth-child(6),
+  .fleet__table td:nth-child(6),
+  .fleet__table th:nth-child(7),
+  .fleet__table td:nth-child(7) {
+    min-width: 95px;
+  }
+
+  .fleet__table td:first-child .plate {
+    width: max-content;
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  .fleet__table td:nth-child(2) .plate {
+    overflow-wrap: break-word;
+  }
+
+  .fleet__table td:nth-child(3) > div > div {
+    flex: 0 0 108px;
+    min-width: 108px;
+  }
+
+  .fleet__table td:nth-child(3) p {
+    width: 100%;
+    white-space: normal;
+    overflow-wrap: break-word;
+  }
+
+  .security-card__heading,
+  .profile-card__header,
+  .security-row,
+  .session-item {
+    flex-wrap: wrap;
+  }
+
+  .security-badge,
+  .session-badge {
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .invoice-history__head > *,
+  .invoice-history__row > *,
+  .fleet-billing__stat-card,
+  .fleet-billing__panel,
+  .contracts__block--main,
+  .contact__content--info__item--details {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .vdp-table__vehicle,
+  .vdp-table__dates,
+  .vdp-table__budget {
+    white-space: normal;
+    overflow: visible;
+    overflow-wrap: anywhere;
+  }
 }

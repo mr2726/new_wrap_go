@@ -1,4 +1,5 @@
 import "../App.css";
+import { useState } from "react";
 import { signOut } from "../data/service";
 import Logo from "./Logo";
 import LanguageSelector from "./LanguageSelector";
@@ -7,6 +8,13 @@ import { FaInfoCircle } from "react-icons/fa";
 
 
 function SideBar ({data, page, setPage}) {
+    const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+    const navigateFromMenu = (nextPage) => {
+        setPage(nextPage);
+        setMobileMenuOpen(false);
+    };
+
     const RenderIcons = ({pages}) => {
         switch(pages.id){
             case "overview":
@@ -42,16 +50,44 @@ function SideBar ({data, page, setPage}) {
         setPage("signin");
     };
     return (
-        <div className="sidebar">
+        <>
+        <button
+            type="button"
+            className="mobile-sidebar-toggle"
+            aria-label="Open navigation"
+            aria-expanded={mobileMenuOpen}
+            onClick={() => setMobileMenuOpen(true)}
+        >
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        {mobileMenuOpen && (
+            <button
+                type="button"
+                className="mobile-sidebar-overlay"
+                aria-label="Close navigation"
+                onClick={() => setMobileMenuOpen(false)}
+            />
+        )}
+        <div className={`sidebar ${mobileMenuOpen ? "sidebar--open" : ""}`}>
             <div className="sidebar__header">
                 <Logo setPage={setPage} transfer="overview" />
                 <LanguageSelector />
+                <button
+                    type="button"
+                    className="mobile-sidebar-close"
+                    aria-label="Close navigation"
+                    onClick={() => setMobileMenuOpen(false)}
+                >
+                    ×
+                </button>
             </div>
             <div className="sidebar__links--space">
                 <ul className="sidebar__links">
                     {
                         data.sidebar_pages.map((pages, index) => (
-                            <li key={index} onClick={() => setPage(pages.id)} className={page === pages.id ? "sidebar__links--link--active" : ""}>
+                            <li key={index} onClick={() => navigateFromMenu(pages.id)} className={page === pages.id ? "sidebar__links--link--active" : ""}>
                                 <RenderIcons pages={pages} />
                                 <p>{pages.title}</p>
                             </li>
@@ -67,7 +103,7 @@ function SideBar ({data, page, setPage}) {
                                 if (pages.id === "logout") {
                                     await logoutCode();
                                 } else {
-                                    setPage(pages.id);
+                                    navigateFromMenu(pages.id);
                                 }
                             }}>
                                 <RenderIcons pages={pages} />
@@ -78,6 +114,7 @@ function SideBar ({data, page, setPage}) {
                 </ul>
             </div>
         </div>
+        </>
     );
 }
 

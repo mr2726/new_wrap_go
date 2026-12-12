@@ -20,22 +20,22 @@
       "description": "Միացեք մեքենաների գովազդի առաջատար հարթակին",
       "signup_form_inputs": [
         {
-          "name": "էլ. փոստ",
+          "name": "email",
           "lable": "Աշխատանքային էլ. փոստ",
           "placeholder": "Մուտքագրեք ձեր էլ. փոստը",
-          "type": "էլ. փոստ"
+          "type": "email"
         },
         {
-          "name": "գաղտնաբառ",
+          "name": "password",
           "lable": "Գաղտնաբառ",
           "placeholder": "Մուտքագրեք ձեր գաղտնաբառը",
-          "type": "գաղտնաբառ"
+          "type": "password"
         },
         {
-          "name": "հաստատել գաղտնաբառ",
+          "name": "confirmpassword",
           "lable": "Հաստատեք գաղտնաբառը",
           "placeholder": "Կրկնեք ձեր գաղտնաբառը",
-          "type": "գաղտնաբառ"
+          "type": "password"
         }
       ],
       "inputErrors": {
@@ -63,13 +63,13 @@
         "lable": "Էլ. փոստի հասցե",
         "placeholder": "name@company.com",
         "type": "email",
-        "name": "էլ. փոստ"
+        "name": "email"
       },
       {
         "lable": "Գաղտնաբառ",
         "placeholder": "Մուտքագրեք ձեր գաղտնաբառը",
         "type": "password",
-        "name": "գաղտնաբառ"
+        "name": "password"
       }
     ],
     "forgot": "Մոռացե՞լ եք գաղտնաբառը:",
@@ -1477,22 +1477,22 @@
       },
       "info": [
         {
-          "id": "էլեկտրոնային փոստ",
-          "icon": "էլեկտրոնային փոստ",
+          "id": "email",
+          "icon": "email",
           "title": "Էլեկտրոնային փոստի աջակցություն",
           "value": "support@wrapgo.am",
           "meta": "Պատասխանի ժամանակը՝ < 2 ժամ"
         },
         {
-          "id": "հեռախոս",
-          "icon": "հեռախոս",
+          "id": "phone",
+          "icon": "phone",
           "title": "Ուղիղ կապ",
           "value": "+374 55 604 644",
           "meta": "Երկ – Ուրբ, 9:00-17:00 AMT"
         },
         {
-          "id": "գրասենյակ",
-          "icon": "տեղանք",
+          "id": "office",
+          "icon": "location",
           "title": "WrapGo LLC",
           "value": "Ավետիս Ահարոնյան 11/7,<br />Երևան, Հայաստան",
           "meta": "Երկ – Ուրբ, 9:00-17:00 AMT"

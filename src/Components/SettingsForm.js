@@ -1,9 +1,10 @@
 import "../App.css";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { getUser, updateProfile, sendEmailOtp, verifyEmailOtp, updateUserEmailImmediate } from "../data/service";
 import { useLanguage } from "../context/LanguageContext";
 import EmailOTP from "./EmailOTP";
 import { COUNTRY_CODES, DEFAULT_COUNTRY_CODE, formatPhoneNumber, normalizeLocalPhoneDigits, splitPhoneNumber } from "../data/phone";
+import { companyOptionValue, normalizeCompanyOption } from "../data/companyOptions";
 
 // dbKeys that require re-verification of the account owner via an OTP sent to the current email.
 const SENSITIVE_KEYS = ["email", "phone"];
@@ -19,10 +20,14 @@ function SettingsForm({title, description, data}) {
     const [saving, setSaving] = useState(false);
     const [countryCode, setCountryCode] = useState(DEFAULT_COUNTRY_CODE);
     const [phoneNumber, setPhoneNumber] = useState("");
+    const previousDataRef = useRef(null);
 
     useEffect(() => {
         const initial = {};
         data.forEach(item => { initial[item.dbKey] = item.value || ""; });
+        const signature = JSON.stringify(initial);
+        if (previousDataRef.current === signature) return;
+        previousDataRef.current = signature;
         const savedPhone = splitPhoneNumber(initial.phone);
         setFormValues(initial);
         setInitialValues(initial);
@@ -148,12 +153,15 @@ function SettingsForm({title, description, data}) {
                             {item.options ? (
                                 <select
                                     className="settings-form__input signup_form__form--input"
-                                    value={formValues[item.dbKey] ?? ""}
+                                    value={normalizeCompanyOption(item.dbKey, formValues[item.dbKey] ?? "")}
                                     onChange={(e) => handleChange(item.dbKey, e.target.value)}
                                 >
                                     <option value="">{formText.selectPrefix} {item.title.toLowerCase()}</option>
+                                    {formValues[item.dbKey] && !item.options.some((option, index) =>
+                                        (companyOptionValue(item.dbKey, index) ?? option) === normalizeCompanyOption(item.dbKey, formValues[item.dbKey])
+                                    ) && <option value={formValues[item.dbKey]}>{formValues[item.dbKey]}</option>}
                                     {item.options.map((option, optIndex) => (
-                                        <option key={optIndex} value={option}>
+                                        <option key={optIndex} value={companyOptionValue(item.dbKey, optIndex) ?? option}>
                                             {option}
                                         </option>
                                     ))}

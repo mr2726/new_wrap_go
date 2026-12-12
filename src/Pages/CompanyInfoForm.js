@@ -3,6 +3,7 @@ import Logo from "../Components/Logo";
 import { getUser, checkProfileByUserId, insertProfile } from "../data/service";
 import { useEffect, useState } from "react";
 import { COUNTRY_CODES, DEFAULT_COUNTRY_CODE, formatPhoneNumber, normalizeLocalPhoneDigits } from "../data/phone";
+import { companyOptionValue } from "../data/companyOptions";
 
 function CompanyInfo ({data, setPage, email}) {
     const [error, setError] = useState("");
@@ -164,8 +165,8 @@ function CompanyInfo ({data, setPage, email}) {
                     <label htmlFor="industry" style={{marginLeft: 0}} className="signup_form__terms--label">{data.fields.industry.label}</label>
                     <select id="industry" name="industry" required defaultValue="">
                         <option value="" disabled hidden>{data.fields.industry.placeholder}</option>
-                        {data.fields.industry.options.map((option) => (
-                            <option key={option} value={option}>{option}</option>
+                        {data.fields.industry.options.map((option, index) => (
+                            <option key={companyOptionValue("industry", index)} value={companyOptionValue("industry", index)}>{option}</option>
                         ))}
                     </select>
                     <h2 className="subtitle">{data.sections.address}</h2>
@@ -182,8 +183,8 @@ function CompanyInfo ({data, setPage, email}) {
                     <label htmlFor="country" style={{marginLeft: 0}} className="signup_form__terms--label">{data.fields.country.label}</label>
                     <select id="country" name="country" required defaultValue="">
                         <option value="" disabled hidden>{data.fields.country.placeholder}</option>
-                        {data.fields.country.options.map((option) => (
-                            <option key={option} value={option}>{option}</option>
+                        {data.fields.country.options.map((option, index) => (
+                            <option key={companyOptionValue("country", index)} value={companyOptionValue("country", index)}>{option}</option>
                         ))}
                     </select>
                     <h2 className="subtitle">{data.sections.additional}</h2>
