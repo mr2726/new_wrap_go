@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ru" data-language="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Размещайте рекламу на автомобилях в Армении с WrapGo. Запускайте кампании с водителями и автопарками и отслеживайте результаты.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WrapGo">
+    <meta property="og:title" content="WrapGo | Реклама на автомобилях в Армении">
+    <meta property="og:description" content="WrapGo объединяет бренды, водителей и автопарки для измеримых рекламных кампаний на автомобилях в Армении.">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:image" content="/logo512.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="Логотип WrapGo">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="canonical" href="/landing/ru/index.html">
+    <!-- landing-alternates:start -->
+    <!-- landing-alternates:end -->
+    <title>WrapGo | Реклама на автомобилях в Армении</title>
+    <link rel="stylesheet" href="/landing/styles.css">
+    <script>
+        // Preserve Supabase auth callbacks that arrive at the public root URL.
+        const authQuery = /(?:^|&)(?:type|code|token|token_hash|access_token|refresh_token|error)=/.test(window.location.search.slice(1));
+        const authHash = /(?:^|&)(?:type|access_token|refresh_token|error)=/.test(window.location.hash.slice(1));
+        if (authQuery || authHash) {
+            window.location.replace('/app' + window.location.search + window.location.hash);
+        }
+    </script>
+</head>
+<body>
+    <div class="header-bg-img"></div>
+    <header class="header">
+        <!-- Navigation Bar -->
+        <nav class="nav">
+            <div class="nav-inner row-center">
+                <div class="nav-top-row">
+                    <a class="logo" href="#">Wrap<span>Go</span></a>
+                    <button class="burger-btn" aria-label="Открыть или закрыть меню" data-i18n-aria-label="nav.toggleMenu" aria-expanded="false">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+                <div class="nav-menu">
+                    <ul class="nav-links">
+                        <li><a href="#advertisers" data-i18n="nav.advertisers">Рекламодателям</a></li>
+                        <li><a href="#drivers" data-i18n="nav.drivers">Водителям</a></li>
+                        <li><a href="#fleet" data-i18n="nav.fleets">Автопаркам</a></li>
+                        <li><a href="#how-it-works" data-i18n="nav.howItWorks">Как это работает</a></li>
+                        <li><a href="#about-us" data-i18n="nav.about">О нас</a></li>
+                        <li><a href="#contact" data-i18n="nav.contact">Контакты</a></li>
+                    </ul>
+                    <div class="nav-cta">
+                        <div class="language-selector" role="group" aria-label="Язык" data-i18n-aria-label="nav.language">
+                            <span class="sr-only" data-i18n="nav.language">Язык</span>
+                            <a href="/" lang="en" hreflang="en" data-language-link="en">EN</a>
+                            <a href="/landing/am/index.html" lang="hy" hreflang="hy" data-language-link="am">AM</a>
+                            <a href="/landing/ru/index.html" lang="ru" hreflang="ru" data-language-link="ru" aria-current="page">RU</a>
+                        </div>
+                        <span id="language-notice" class="language-notice" role="status" data-i18n="nav.loadError" hidden>Не удалось загрузить переводы. Попробуйте ещё раз.</span>
+                        <a href="/app?view=signin" class="cta-link" data-i18n="nav.login">Войти</a>
+                        <a href="/app?view=signup" class="contact-submit cta" data-i18n="nav.getStarted">Начать</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main>
+    <section class="hero">
+        <div class="wrapper hero-content">
+            <h1><span class="hero-title-prefix" data-i18n="hero.titlePrefix">Превратите автомобиль в</span> <span data-i18n="hero.titleHighlight">рекламный носитель</span></h1>
+            <p data-i18n="hero.description">WrapGo помогает брендам стать заметнее с помощью рекламы на автомобилях. Выберите подходящий вариант.</p>
+            <a href="/app" class="cta contact-submit" data-i18n="hero.cta">Запустить кампанию</a>
+        </div>
+    </section>
+    <section class="info wrapper">
+        <div class="info-block">
+            <i class="fa-regular fa-eye"></i>
+            <div class="info-block--content">
+                <h2 data-i18n="benefits.visibility.title">Широкий охват</h2>
+                <p data-i18n="benefits.visibility.description">Мобильная реклама помогает ежедневно охватывать тысячи людей по всему городу.</p>
+            </div>
+        </div>
+
+        <div class="info-block">
+            <i class="fa-solid fa-dollar-sign"></i>
+            <div class="info-block--content">
+                <h2 data-i18n="benefits.cost.title">Выгодное решение</h2>
+                <p data-i18n="benefits.cost.description">Доступнее и эффективнее традиционных билбордов и цифровой рекламы.</p>
+            </div>
+        </div>
+
+        <div class="info-block">
+            <i class="fa-solid fa-crosshairs"></i>
+            <div class="info-block--content">
+                <h2 data-i18n="benefits.targeting.title">Точный охват</h2>
+                <p data-i18n="benefits.targeting.description">Показывайте бренд там, где ваша аудитория живёт и передвигается.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-block advertisers" id="advertisers">
+        <div class="section-block__content wrapper" style="justify-content: space-between;">
+            <div>
+                <p class="lable" data-i18n="advertisers.label">рекламодателям</p>
+                <h2 class="section-block__content--title" data-i18n="advertisers.title">Запускайте эффективные кампании</h2>
+                <p class="section-block__content--description" data-i18n="advertisers.description">Размещайте рекламу на движущихся автомобилях и охватывайте аудиторию там, где она живёт, работает и путешествует.</p>
+                <div class="section-block__content-points">
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="advertisers.point1">Охват по всему городу</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="advertisers.point2">Измеримые результаты</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="advertisers.point3">Гибкая настройка кампании</span></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="img dashboard-img" role="img" aria-label="Панель управления рекламной кампанией" data-i18n-aria-label="images.dashboard"></div>
+            <!-- <img src="./assets/dashboard.jpg" alt="Analitics"> -->
+        </div>
+    </section>
+
+    <section class="section-block drivers" id="drivers" style="background-color: transparent;">
+        <div class="section-block__content wrapper">
+            <div class="img app-img" role="img" aria-label="Приложение WrapGo для водителя" data-i18n-aria-label="images.driverApp"></div>
+            <div>
+                <p class="lable" data-i18n="drivers.label">водителям</p>
+                <h2 class="section-block__content--title" data-i18n="drivers.title">Зарабатывайте на своём автомобиле</h2>
+                <p class="section-block__content--description" data-i18n="drivers.description">Превратите ежедневные поездки в доход. Участвуйте в кампаниях, выполняйте простые задания и получайте вознаграждение.</p>
+                <div class="section-block__content-points">
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="drivers.point1">Без первоначальных затрат</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="drivers.point2">Гибкий график</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="drivers.point3">Простые задания и вознаграждения</span></li>
+                    </ul>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <section class="section-block fleet" id="fleet">
+        <div class="section-block__content wrapper">
+            <div>
+                <p class="lable" data-i18n="fleet.label">владельцам автопарков</p>
+                <h2 class="section-block__content--title" data-i18n="fleet.title">Управляйте автопарком и увеличивайте доход</h2>
+                <p class="section-block__content--description" data-i18n="fleet.description">Зарегистрируйте автопарк и водителей и отслеживайте показатели в единой панели.</p>
+                <div class="section-block__content-points">
+                    <ul>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="fleet.point1">Отслеживание автопарка в реальном времени</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="fleet.point2">Автоматические выплаты водителям</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="fleet.point3">Единая панель показателей</span></li>
+                    </ul>
+                </div>
+                <!-- <form id="fleet-link-form" class="fleet-link-form">
+                    <label for="fleet-email" class="fleet-email-label">Get link for registration</label>
+                    <br />
+                    <input id="fleet-email" name="fleetEmail" type="email" placeholder="Enter Email" class="contact-input fleet__input" required />
+                    <br />
+                    <button type="submit" class="contact-submit fleet__btn">Get Link</button>
+                </form> -->
+            </div>
+            <div class="img fleet-img" role="img" aria-label="Панель управления автопарком" data-i18n-aria-label="images.fleet"></div>
+        </div>
+    </section>
+
+    <section id="how-it-works">
+        <div class="wrapper how-it-works__content">
+            <h2 class="title" data-i18n="how.title">Как это работает</h2>
+            <div class="line"></div>
+            <p class="description" data-i18n="how.description">Простые шаги — заметный результат</p>
+            <div class="how-it-works__switch">
+                <button class="switch-btn active" data-target="ads" data-i18n="how.advertisers">Рекламодателям</button>
+                <button class="switch-btn" data-target="drivers" data-i18n="how.drivers">Водителям</button>
+                <button class="switch-btn" data-target="fleet" data-i18n="how.fleet">Автопаркам</button>
+            </div>
+
+            <!-- ADVERTISERS -->
+            <div class="how-it-works__steps" id="how-it-works__ads">
+                <div>
+                    <div><i class="fa-solid fa-crosshairs"></i></div>
+                    <h3 data-i18n="how.ads1.title">Создайте кампанию</h3>
+                    <p data-i18n="how.ads1.description">Укажите цели, бюджет и целевую аудиторию.</p>
+                </div>
+                <div class="vertical-line"></div>
+                <div>
+                    <div><i class="fa-solid fa-bullhorn"></i></div>
+                    <h3 data-i18n="how.ads2.title">Запустите рекламу</h3>
+                    <p data-i18n="how.ads2.description">Мы нанесём рекламу на автомобили, и она отправится в путь.</p>
+                </div>
+                <div class="vertical-line"></div>
+                <div>
+                    <div><i class="fa-solid fa-chart-area"></i></div>
+                    <h3 data-i18n="how.ads3.title">Отслеживайте результат</h3>
+                    <p data-i18n="how.ads3.description">Следите за показателями и улучшайте результаты в реальном времени.</p>
+                </div>
+            </div>
+
+            <!-- DRIVERS -->
+            <div class="how-it-works__steps" id="how-it-works__drivers" style="display:none;">
+                <div>
+                    <div><i class="fa-solid fa-user-plus"></i></div>
+                    <h3 data-i18n="how.driver1.title">Зарегистрируйтесь</h3>
+                    <p data-i18n="how.driver1.description">Создайте профиль и добавьте автомобиль.</p>
+                </div>
+                <div class="vertical-line"></div>
+                <div>
+                    <div><i class="fa-solid fa-list-check"></i></div>
+                    <h3 data-i18n="how.driver2.title">Выберите кампанию</h3>
+                    <p data-i18n="how.driver2.description">Выберите кампанию, подходящую вашим ежедневным маршрутам.</p>
+                </div>
+                <div class="vertical-line"></div>
+                <div>
+                    <div><i class="fa-solid fa-spray-can"></i></div>
+                    <h3 data-i18n="how.driver3.title">Нанесите рекламу</h3>
+                    <p data-i18n="how.driver3.description">Доверьте оклейку автомобиля профессионалам.</p>
+                </div>
+                <div class="vertical-line"></div>
+                <div>
+                    <div><i class="fa-solid fa-dollar-sign"></i></div>
+                    <h3 data-i18n="how.driver4.title">Ездите и зарабатывайте</h3>
+                    <p data-i18n="how.driver4.description">Получайте доход, совершая привычные поездки.</p>
+                </div>
+            </div>
+
+            <!-- FLEET OWNERS -->
+            <div class="how-it-works__steps" id="how-it-works__fleet" style="display:none;">
+                <div>
+                    <div><i class="fa-solid fa-truck"></i></div>
+                    <h3 data-i18n="how.fleet1.title">Добавьте автопарк</h3>
+                    <p data-i18n="how.fleet1.description">Зарегистрируйте несколько автомобилей за считанные минуты.</p>
+                </div>
+                <div class="vertical-line"></div>
+                <div>
+                    <div><i class="fa-solid fa-handshake"></i></div>
+                    <h3 data-i18n="how.fleet2.title">Получайте кампании</h3>
+                    <p data-i18n="how.fleet2.description">Получайте предложения от рекламодателей.</p>
+                </div>
+                <div class="vertical-line"></div>
+                <div>
+                    <div><i class="fa-solid fa-gauge"></i></div>
+                    <h3 data-i18n="how.fleet3.title">Управляйте легко</h3>
+                    <p data-i18n="how.fleet3.description">Отслеживайте автомобили, кампании и доход.</p>
+                </div>
+                <div class="vertical-line"></div>
+                <div>
+                    <div><i class="fa-solid fa-coins"></i></div>
+                    <h3 data-i18n="how.fleet4.title">Зарабатывайте больше</h3>
+                    <p data-i18n="how.fleet4.description">Превратите автопарк в источник регулярного дохода.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about-us">
+        <div class="wrapper about-us__block">
+            <div class="about-us__content">
+                <p class="lable" data-i18n="about.label">О нас</p>
+                <h2 class="section-block__content--title about-us__content--title" data-i18n="about.title">Продвигаем бренды с каждой поездкой</h2>
+                <p class="section-block__content--description" data-i18n="about.description">WrapGo — платформа рекламы на автомобилях, объединяющая бренды с водителями и владельцами автопарков. Мы превращаем ежедневные поездки в заметные рекламные контакты и измеримые результаты.</p>
+                <div class="about-us__content--points">
+                    <div>
+                        <div><i class="fa-solid fa-crosshairs"></i></div>
+                        <div class="points-content">
+                            <p class="sub-title" align="left" data-i18n="about.mission.title">Наша миссия</p>
+                            <p class="sub-description" data-i18n="about.mission.description">Помогать брендам расти с помощью умной мобильной рекламы.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div><i class="fa-solid fa-users"></i></div>
+                        <div class="points-content">
+                            <p class="sub-title" data-i18n="about.vision.title">Наше видение</p>
+                            <p class="sub-description" data-i18n="about.vision.description">Стать ведущей мировой платформой рекламы на автомобилях.</p>
+                        </div>  
+                    </div>
+                    <div>
+                        <div><i class="fa-solid fa-user-shield"></i></div>
+                        <div class="points-content">
+                            <p class="sub-title" data-i18n="about.values.title">Наши ценности</p>
+                            <p class="sub-description" data-i18n="about.values.description">Прозрачность, доверие и долгосрочное партнёрство.</p>
+                        </div>
+                    </div>
+                    <div>
+                        <div><i class="fa-solid fa-chart-line"></i></div>
+                        <div class="points-content">
+                            <p class="sub-title" data-i18n="about.commitment.title">Наш подход</p>
+                            <p class="sub-description" data-i18n="about.commitment.description">Инновации, качество и измеримый рост.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="img about-us__img" aria-hidden="true"></div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="wrapper contact-layout">
+            <div class="contact-card">
+                <h2 class="section-block__content--title" data-i18n="contact.title">Давайте сотрудничать</h2>
+                <p class="section-block__content--description" data-i18n="contact.description">Есть вопрос или хотите запустить кампанию? Напишите нам.</p>
+                <form class="contact-form" action="#" method="post">
+                    <div class="contact-form__row">
+                        <input id="name" type="text" name="name" placeholder="Имя и фамилия" aria-label="Имя и фамилия" data-i18n-placeholder="contact.name" data-i18n-aria-label="contact.name" required class="contact-input" />
+                        <input id="email" type="email" name="email" placeholder="Адрес электронной почты" aria-label="Адрес электронной почты" data-i18n-placeholder="contact.email" data-i18n-aria-label="contact.email" required class="contact-input" />
+                    </div>
+                    <select name="interest" class="contact-input contact-select" aria-label="Меня интересует" data-i18n-aria-label="contact.interest" required>
+                        <option value="" selected disabled data-i18n="contact.interest">Меня интересует</option>
+                        <option value="advertising" data-i18n="contact.advertising">Рекламная кампания</option>
+                        <option value="driver" data-i18n="contact.driver">Участие водителя</option>
+                        <option value="fleet" data-i18n="contact.fleet">Партнёрство с автопарком</option>
+                        <option value="other" data-i18n="contact.other">Другое</option>
+                    </select>
+                    <textarea name="message" placeholder="Сообщение" aria-label="Сообщение" data-i18n-placeholder="contact.message" data-i18n-aria-label="contact.message" required class="contact-textarea"></textarea>
+                    <button type="submit" class="contact-submit"><i class="fa-regular fa-paper-plane"></i><span data-i18n="contact.send">Отправить сообщение</span></button>
+                </form>
+            </div>
+            <div class="contact-details" aria-label="Контактная информация" data-i18n-aria-label="contact.details">
+                <div class="contact-details__item">
+                    <div class="contact-details__icon"><i class="fa-regular fa-envelope"></i></div>
+                    <div>
+                        <p class="contact-details__label" data-i18n="contact.emailLabel">Электронная почта</p>
+                        <p class="contact-details__value">support@wrapgo.am</p>
+                    </div>
+                </div>
+                <div class="contact-details__item">
+                    <div class="contact-details__icon"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <p class="contact-details__label" data-i18n="contact.phone">Телефон</p>
+                        <p class="contact-details__value">+374 55 604 644</p>
+                    </div>
+                </div>
+                <div class="contact-details__item">
+                    <div class="contact-details__icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <p class="contact-details__label" data-i18n="contact.location">Адрес</p>
+                        <p class="contact-details__value" data-i18n="contact.address">ул. Аветиса Агароняна, 12, Ереван, Армения</p>
+                    </div>
+                </div>
+                <div class="contact-details__item">
+                    <div class="contact-details__icon"><i class="fa-regular fa-clock"></i></div>
+                    <div>
+                        <p class="contact-details__label" data-i18n="contact.hours">Часы работы</p>
+                        <p class="contact-details__value" data-i18n="contact.hoursValue">Пн–Пт: 9:00–18:00</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <div class="contact-popup" id="contact-popup" role="status" aria-live="polite">
+        <p id="contact-popup-text" data-i18n="contact.success">Сообщение успешно отправлено.</p>
+    </div>
+
+    <footer class="footer" id="footer">
+        <div class="wrapper footer__content">
+            <div class="footer__brand">
+                <a class="logo" href="#">Wrap<span>Go</span></a>
+                <p data-i18n="footer.description">Мы объединяем рекламодателей, водителей и владельцев автопарков для измеримых наружных кампаний, которые движутся вместе с аудиторией.</p>
+            </div>
+
+            <div class="footer__column">
+                <h2 data-i18n="footer.quickLinks">Быстрые ссылки</h2>
+                <a href="#advertisers" data-i18n="nav.advertisers">Рекламодателям</a>
+                <a href="#drivers" data-i18n="nav.drivers">Водителям</a>
+                <a href="#fleet" data-i18n="how.fleet">Автопаркам</a>
+                <a href="#how-it-works" data-i18n="how.title">Как это работает</a>
+            </div>
+
+            <div class="footer__column">
+                <h2 data-i18n="footer.company">Компания</h2>
+                <a href="#about-us" data-i18n="nav.about">О нас</a>
+                <a href="#contact" data-i18n="nav.contact">Контакты</a>
+                <a href="/app?view=privacy" data-i18n="footer.privacy">Политика конфиденциальности</a>
+                <a href="/app?view=terms" data-i18n="footer.terms">Условия использования</a>
+            </div>
+
+            <div class="footer__column footer__contact">
+                <h2 data-i18n="nav.contact">Контакты</h2>
+                <p><i class="fa-regular fa-envelope"></i> support@wrapgo.am</p>
+                <p><i class="fa-solid fa-phone"></i> +374 55 604 644</p>
+                <p><i class="fa-solid fa-location-dot"></i> <span data-i18n="contact.shortAddress">ул. Аветиса Агароняна, 12, Ереван</span></p>
+            </div>
+        </div>
+
+        <div class="wrapper footer__bottom">
+            <p data-i18n="footer.copyright">© 2026 WrapGo. Все права защищены.</p>
+            <div class="footer__social">
+                <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/landing/i18n.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const nav = document.querySelector('.nav');
+        const header = document.querySelector('.header');
+        const burgerBtn = document.querySelector('.burger-btn');
+        const navMenu = document.querySelector('.nav-menu');
+        const contactForm = document.querySelector('.contact-form');
+        const fleetLinkForm = document.getElementById('fleet-link-form');
+        const contactPopup = document.getElementById('contact-popup');
+        const contactPopupText = document.getElementById('contact-popup-text');
+
+        const SUPABASE_URL = 'https://rshhhtxokegviwblosur.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InJzaGhodHhva2Vndml3Ymxvc3VyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU0OTYwOTQsImV4cCI6MjA5MTA3MjA5NH0.H9ioTJIOA-baP00ugGkxGWhTP_67oQHu_ZPsuVF4fnc';
+
+        const supabaseClient =
+            window.supabase && SUPABASE_URL && SUPABASE_ANON_KEY
+                ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+                : null;
+
+        const showContactPopup = (messageKey, fallback, type = 'success') => {
+            contactPopupText.dataset.i18n = messageKey;
+            contactPopupText.textContent = window.landingI18n.t(messageKey, fallback);
+            contactPopup.classList.remove('is-success', 'is-error', 'is-visible');
+            contactPopup.classList.add(type === 'error' ? 'is-error' : 'is-success');
+
+            requestAnimationFrame(() => {
+                contactPopup.classList.add('is-visible');
+            });
+
+            window.clearTimeout(showContactPopup.hideTimer);
+            showContactPopup.hideTimer = window.setTimeout(() => {
+                contactPopup.classList.remove('is-visible');
+            }, 3200);
+        };
+
+        // ── Scroll background ──
+        const toggleNavBackground = () => {
+            nav.classList.toggle('nav-scrolled', window.scrollY > 24);
+        };
+        toggleNavBackground();
+        window.addEventListener('scroll', toggleNavBackground, { passive: true });
+
+        // ── Burger toggle ──
+        burgerBtn.addEventListener('click', () => {
+            const isOpen = nav.classList.toggle('nav-open');
+            header.classList.toggle('header-open', isOpen);
+            burgerBtn.setAttribute('aria-expanded', isOpen);
+        });
+
+        // ── Close menu when a link is clicked ──
+        document.querySelectorAll('.nav-links a').forEach((link) => {
+            link.addEventListener('click', () => {
+                nav.classList.remove('nav-open');
+                header.classList.remove('header-open');
+                burgerBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // ── Close menu on outside click ──
+        document.addEventListener('click', (e) => {
+            if (!nav.contains(e.target)) {
+                nav.classList.remove('nav-open');
+                header.classList.remove('header-open');
+                burgerBtn.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // ── How It Works switch tabs ──
+        const switchBtns = document.querySelectorAll('.switch-btn');
+        const stepPanels = {
+            ads: document.getElementById('how-it-works__ads'),
+            drivers: document.getElementById('how-it-works__drivers'),
+            fleet: document.getElementById('how-it-works__fleet'),
+        };
+
+        switchBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                switchBtns.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                const target = btn.getAttribute('data-target');
+                Object.entries(stepPanels).forEach(([key, panel]) => {
+                    panel.style.display = key === target ? 'flex' : 'none';
+                });
+            });
+        });
+
+        // ── Contact form -> Supabase Edge Function ──
+        contactForm.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            const submitBtn = contactForm.querySelector('.contact-submit');
+            submitBtn.disabled = true;
+            await window.landingI18n.ready;
+            const formData = new FormData(contactForm);
+            const name = String(formData.get('name') || '').trim();
+            const email = String(formData.get('email') || '').trim();
+            const interest = String(formData.get('interest') || '').trim();
+            const message = String(formData.get('message') || '').trim();
+
+            const buttonText = submitBtn.querySelector('[data-i18n]');
+            buttonText.dataset.i18n = 'contact.sending';
+            buttonText.textContent = window.landingI18n.t('contact.sending', 'Sending...');
+
+            try {
+                const response = await fetch(`${SUPABASE_URL}/functions/v1/contact-form`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        apikey: SUPABASE_ANON_KEY,
+                    },
+                    body: JSON.stringify({
+                        name,
+                        email,
+                        subject: interest,
+                        message,
+                    }),
+                });
+
+                if (!response.ok) {
+                    throw new Error('Contact form request failed');
+                }
+
+                showContactPopup('contact.success', 'Message was sent successfully.');
+                contactForm.reset();
+            } catch (error) {
+                console.error('Contact form submission failed:', error);
+                showContactPopup('contact.error', 'Failed to send message. Please try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                buttonText.dataset.i18n = 'contact.send';
+                buttonText.textContent = window.landingI18n.t('contact.send', 'Send Message');
+            }
+        });
+
+        // ── Fleet email link -> Supabase ──
+        fleetLinkForm?.addEventListener('submit', async (event) => {
+            event.preventDefault();
+
+            if (!supabaseClient) {
+                showContactPopup('contact.fleetUnavailable', 'Registration service is unavailable. Please try again later.', 'error');
+                return;
+            }
+
+            const submitBtn = fleetLinkForm.querySelector('.fleet__btn');
+            const emailInput = fleetLinkForm.querySelector('#fleet-email');
+            const fleetEmail = String(emailInput.value || '').trim().toLowerCase();
+
+            if (!fleetEmail) {
+                showContactPopup('contact.fleetInvalidEmail', 'Please enter a valid email.', 'error');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>Sending...';
+
+            try {
+                const { error } = await supabaseClient.auth.signInWithOtp({
+                    email: fleetEmail,
+                    options: {
+                        shouldCreateUser: true,
+                        emailRedirectTo: `${window.location.origin}/fleet/signup`,
+                        data: {
+                            role: 'fleet-owner',
+                            source: 'landing-fleet-link',
+                        },
+                    },
+                });
+
+                if (error) {
+                    throw error;
+                }
+
+                showContactPopup('contact.fleetSuccess', 'Registration link was sent successfully.');
+                fleetLinkForm.reset();
+            } catch (error) {
+                console.error('Fleet registration request failed:', error);
+                showContactPopup('contact.fleetError', 'Failed to send registration link. Please try again.', 'error');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        });
+
+        // ── Smooth scroll for anchor links ──
+        document.querySelectorAll('.nav-links a[href^="#"]').forEach((link) => {
+            link.addEventListener('click', (event) => {
+                const targetId = link.getAttribute('href');
+                if (!targetId) return;
+                const target = document.querySelector(targetId);
+                if (!target) return;
+                event.preventDefault();
+                const navHeight = nav.offsetHeight;
+                const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 8;
+                window.scrollTo({ top, behavior: 'smooth' });
+                history.replaceState(null, '', targetId);
+            });
+        });
+    </script>
+    <script src="https://kit.fontawesome.com/35140eab1a.js" crossorigin="anonymous"></script>
+</body>
+</html>

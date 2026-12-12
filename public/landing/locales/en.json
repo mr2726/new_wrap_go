@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "title": "WrapGo | Car Advertising in Armenia",
+    "description": "Advertise on cars in Armenia with WrapGo. Connect with drivers and fleets, launch vehicle advertising campaigns and track performance.",
+    "ogDescription": "Connect brands with drivers and fleets through measurable car advertising campaigns in Armenia.",
+    "ogImageAlt": "WrapGo logo",
+    "locale": "en_US"
+  },
+  "nav": {
+    "toggleMenu": "Toggle menu",
+    "loadError": "Language could not be loaded. Please try again.",
+    "language": "Language",
+    "advertisers": "Advertisers",
+    "drivers": "Drivers",
+    "fleets": "Fleets",
+    "howItWorks": "How it works",
+    "about": "About us",
+    "contact": "Contact",
+    "login": "Login",
+    "getStarted": "Get Started"
+  },
+  "hero": {
+    "titlePrefix": "Turn Every Car Into a",
+    "titleHighlight": "Moving Billboard",
+    "description": "WrapGo connects brands with real-world visibility through car-based advertising. Choose your path below.",
+    "cta": "Launch Campaign"
+  },
+  "images": {
+    "dashboard": "Advertising campaign dashboard",
+    "driverApp": "WrapGo driver app",
+    "fleet": "Fleet management dashboard"
+  },
+  "benefits": {
+    "visibility": { "title": "High Visibility", "description": "Reach thousands of people every day across the city with moving ads." },
+    "cost": { "title": "Cost-Effective", "description": "More affordable and efficient than traditional billboards and digital ads." },
+    "targeting": { "title": "Targeted Exposure", "description": "Show your brand in the right places where your audience lives and moves." }
+  },
+  "advertisers": {
+    "label": "for advertisers",
+    "title": "Launch high-impact campaigns",
+    "description": "Advertise in the real world using moving vehicles. Reach your audience where they live, work and travel.",
+    "point1": "City-wide coverage",
+    "point2": "Measurable performance",
+    "point3": "Flexible campaign setup"
+  },
+  "drivers": {
+    "label": "for drivers",
+    "title": "Earn with your car",
+    "description": "Turn your daily driving into income. Join campaigns, complete simple tasks, and get rewarded.",
+    "point1": "No upfront costs",
+    "point2": "Flexible schedule",
+    "point3": "Simple tasks, real rewards"
+  },
+  "fleet": {
+    "label": "for fleet owners",
+    "title": "Manage your fleet and maximize earnings",
+    "description": "Register your fleet and drivers, and track performance from one powerful dashboard.",
+    "point1": "Real-time fleet tracking",
+    "point2": "Automated driver payouts",
+    "point3": "Centralized performance dashboard"
+  },
+  "how": {
+    "title": "How It Works",
+    "description": "Simple steps, powerful impact",
+    "advertisers": "Advertisers",
+    "drivers": "Drivers",
+    "fleet": "Fleet Owners",
+    "ads1": { "title": "Create Campaign", "description": "Set your goals, budget, and target audience." },
+    "ads2": { "title": "Launch & Go Live", "description": "We install wraps and get your ads on the road." },
+    "ads3": { "title": "Track & Optimize", "description": "Monitor performance and improve results in real time." },
+    "driver1": { "title": "Sign Up", "description": "Create your profile and add your car." },
+    "driver2": { "title": "Choose Campaign", "description": "Pick campaigns that fit your daily routes." },
+    "driver3": { "title": "Install Wrap", "description": "Get your car wrapped professionally." },
+    "driver4": { "title": "Drive & Earn", "description": "Earn money while driving as usual." },
+    "fleet1": { "title": "Add Your Fleet", "description": "Register multiple vehicles in minutes." },
+    "fleet2": { "title": "Get Campaigns", "description": "Receive offers from active advertisers." },
+    "fleet3": { "title": "Manage Easily", "description": "Track vehicles, campaigns, and earnings." },
+    "fleet4": { "title": "Earn More", "description": "Turn your fleet into a steady income stream." }
+  },
+  "about": {
+    "label": "About us",
+    "title": "Driving Brands Forward Through Every Drive",
+    "description": "WrapGo is a car advertising platform that connects brands with thousands of drivers and fleet owners. We turn everyday drives into powerful brand impressions, delivering measurable results and real impact.",
+    "mission": { "title": "Our Mission", "description": "Empower brands to grow through smart, mobile advertising." },
+    "vision": { "title": "Our Vision", "description": "To be the leading global platform for car advertising." },
+    "values": { "title": "Our Values", "description": "Transparency, trust, and long-term partnerships." },
+    "commitment": { "title": "Our Commitment", "description": "Innovation, quality, and measurable growth." }
+  },
+  "contact": {
+    "title": "Let's Work Together",
+    "description": "Have a question or want to launch a campaign? We'd love to hear from you.",
+    "name": "Full Name",
+    "email": "Email Address",
+    "interest": "I'm interested in",
+    "advertising": "Advertising Campaign",
+    "driver": "Becoming a Driver",
+    "fleet": "Fleet Partnership",
+    "other": "Other",
+    "message": "Message",
+    "send": "Send Message",
+    "sending": "Sending...",
+    "success": "Message was sent successfully.",
+    "error": "Failed to send message. Please try again.",
+    "details": "Contact details",
+    "emailLabel": "Email",
+    "phone": "Phone",
+    "location": "Location",
+    "address": "Avetis Aharonyan 12, Yerevan, Armenia",
+    "shortAddress": "Avetis Aharonyan 12, Yerevan",
+    "hours": "Working Hours",
+    "hoursValue": "Mon - Fri: 9:00 AM - 6:00 PM",
+    "fleetUnavailable": "Registration service is unavailable. Please try again later.",
+    "fleetInvalidEmail": "Please enter a valid email.",
+    "fleetSuccess": "Registration link was sent successfully.",
+    "fleetError": "Failed to send registration link. Please try again."
+  },
+  "footer": {
+    "description": "We connect advertisers, drivers, and fleet owners to build measurable outdoor campaigns that move with your audience.",
+    "quickLinks": "Quick Links",
+    "company": "Company",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "copyright": "© 2026 WrapGo. All rights reserved."
+  }
+}

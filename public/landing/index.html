@@ -1,11 +1,30 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-language="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="WrapGo connects brands with drivers and fleet owners through measurable car advertising campaigns.">
-    <title>WrapGo | Moving Billboard Advertising</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta name="description" content="Advertise on cars in Armenia with WrapGo. Connect with drivers and fleets, launch vehicle advertising campaigns and track performance.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="WrapGo">
+    <meta property="og:title" content="WrapGo | Car Advertising in Armenia">
+    <meta property="og:description" content="Connect brands with drivers and fleets through measurable car advertising campaigns in Armenia.">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:image" content="/logo512.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="WrapGo logo">
+    <meta name="theme-color" content="#0a0a0f">
+    <link rel="icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="canonical" href="/">
+    <!-- landing-alternates:start -->
+    <!-- landing-alternates:end -->
+    <title>WrapGo | Car Advertising in Armenia</title>
+    <link rel="stylesheet" href="/landing/styles.css">
     <script>
         // Preserve Supabase auth callbacks that arrive at the public root URL.
         const authQuery = /(?:^|&)(?:type|code|token|token_hash|access_token|refresh_token|error)=/.test(window.location.search.slice(1));
@@ -23,7 +42,7 @@
             <div class="nav-inner row-center">
                 <div class="nav-top-row">
                     <a class="logo" href="#">Wrap<span>Go</span></a>
-                    <button class="burger-btn" aria-label="Toggle menu" aria-expanded="false">
+                    <button class="burger-btn" aria-label="Toggle menu" data-i18n-aria-label="nav.toggleMenu" aria-expanded="false">
                         <span></span>
                         <span></span>
                         <span></span>
@@ -31,50 +50,58 @@
                 </div>
                 <div class="nav-menu">
                     <ul class="nav-links">
-                        <li><a href="#advertisers">Advertisers</a></li>
-                        <li><a href="#drivers">Drivers</a></li>
-                        <li><a href="#fleet">Fleets</a></li>
-                        <li><a href="#how-it-works">How it works</a></li>
-                        <li><a href="#about-us">About us</a></li>
-                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#advertisers" data-i18n="nav.advertisers">Advertisers</a></li>
+                        <li><a href="#drivers" data-i18n="nav.drivers">Drivers</a></li>
+                        <li><a href="#fleet" data-i18n="nav.fleets">Fleets</a></li>
+                        <li><a href="#how-it-works" data-i18n="nav.howItWorks">How it works</a></li>
+                        <li><a href="#about-us" data-i18n="nav.about">About us</a></li>
+                        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
                     </ul>
                     <div class="nav-cta">
-                        <a href="/app?view=signin" class="cta-link">Login</a>
-                        <a href="/app?view=signup" class="contact-submit cta">Get Started</a>
+                        <div class="language-selector" role="group" aria-label="Language" data-i18n-aria-label="nav.language">
+                            <span class="sr-only" data-i18n="nav.language">Language</span>
+                            <a href="/" lang="en" hreflang="en" data-language-link="en" aria-current="page">EN</a>
+                            <a href="/landing/am/index.html" lang="hy" hreflang="hy" data-language-link="am">AM</a>
+                            <a href="/landing/ru/index.html" lang="ru" hreflang="ru" data-language-link="ru">RU</a>
+                        </div>
+                        <span id="language-notice" class="language-notice" role="status" data-i18n="nav.loadError" hidden>Language could not be loaded. Please try again.</span>
+                        <a href="/app?view=signin" class="cta-link" data-i18n="nav.login">Login</a>
+                        <a href="/app?view=signup" class="contact-submit cta" data-i18n="nav.getStarted">Get Started</a>
                     </div>
                 </div>
             </div>
         </nav>
     </header>
+    <main>
     <section class="hero">
         <div class="wrapper hero-content">
-            <h1>Turn Every Car Into a <span>Moving Billboard</span></h1>
-            <p>WrapGo connects brands with real-world visibility<br />through car-based advertising. <br />Choose your path below.</p>
-            <a href="/app" class="cta contact-submit">Launch Campaign</a>
+            <h1><span class="hero-title-prefix" data-i18n="hero.titlePrefix">Turn Every Car Into a</span> <span data-i18n="hero.titleHighlight">Moving Billboard</span></h1>
+            <p data-i18n="hero.description">WrapGo connects brands with real-world visibility through car-based advertising. Choose your path below.</p>
+            <a href="/app" class="cta contact-submit" data-i18n="hero.cta">Launch Campaign</a>
         </div>
     </section>
     <section class="info wrapper">
         <div class="info-block">
             <i class="fa-regular fa-eye"></i>
             <div class="info-block--content">
-                <h2>High Visibility</h2>
-                <p>Reach thousands of people every day across the city with moving ads.</p>
+                <h2 data-i18n="benefits.visibility.title">High Visibility</h2>
+                <p data-i18n="benefits.visibility.description">Reach thousands of people every day across the city with moving ads.</p>
             </div>
         </div>
 
         <div class="info-block">
             <i class="fa-solid fa-dollar-sign"></i>
             <div class="info-block--content">
-                <h2>Cost-Effective</h2>
-                <p>More affordable and efficient than traditional billboards and digital ads.</p>
+                <h2 data-i18n="benefits.cost.title">Cost-Effective</h2>
+                <p data-i18n="benefits.cost.description">More affordable and efficient than traditional billboards and digital ads.</p>
             </div>
         </div>
 
         <div class="info-block">
             <i class="fa-solid fa-crosshairs"></i>
             <div class="info-block--content">
-                <h2>Targeted Exposure</h2>
-                <p>Show your brand in the right places where your audience lives and moves.</p>
+                <h2 data-i18n="benefits.targeting.title">Targeted Exposure</h2>
+                <p data-i18n="benefits.targeting.description">Show your brand in the right places where your audience lives and moves.</p>
             </div>
         </div>
     </section>
@@ -82,34 +109,34 @@
     <section class="section-block advertisers" id="advertisers">
         <div class="section-block__content wrapper" style="justify-content: space-between;">
             <div>
-                <p class="lable">for advertisers</p>
-                <h1 class="section-block__content--title">Launch high-impact campaigns</h1>
-                <p class="section-block__content--description">Advertise in the real world using moving vehicles.<br />Reach your audience where they live, work and travel.</p>
+                <p class="lable" data-i18n="advertisers.label">for advertisers</p>
+                <h2 class="section-block__content--title" data-i18n="advertisers.title">Launch high-impact campaigns</h2>
+                <p class="section-block__content--description" data-i18n="advertisers.description">Advertise in the real world using moving vehicles. Reach your audience where they live, work and travel.</p>
                 <div class="section-block__content-points">
                     <ul>
-                        <li><i class="fa-solid fa-check"></i> City-wide coverage</li>
-                        <li><i class="fa-solid fa-check"></i> Measurable performance</li>
-                        <li><i class="fa-solid fa-check"></i> Flexible campaign setup</li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="advertisers.point1">City-wide coverage</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="advertisers.point2">Measurable performance</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="advertisers.point3">Flexible campaign setup</span></li>
                     </ul>
                 </div>
             </div>
-            <div class="img dashboard-img"></div>
+            <div class="img dashboard-img" role="img" aria-label="Advertising campaign dashboard" data-i18n-aria-label="images.dashboard"></div>
             <!-- <img src="./assets/dashboard.jpg" alt="Analitics"> -->
         </div>
     </section>
 
     <section class="section-block drivers" id="drivers" style="background-color: transparent;">
         <div class="section-block__content wrapper">
-            <div class="img app-img"></div>
+            <div class="img app-img" role="img" aria-label="WrapGo driver app" data-i18n-aria-label="images.driverApp"></div>
             <div>
-                <p class="lable">for drivers</p>
-                <h1 class="section-block__content--title">Earn with your car</h1>
-                <p class="section-block__content--description">Turn your daily driving into income. Join campaigns,<br />complete simple tasks, and get rewarded.</p>
+                <p class="lable" data-i18n="drivers.label">for drivers</p>
+                <h2 class="section-block__content--title" data-i18n="drivers.title">Earn with your car</h2>
+                <p class="section-block__content--description" data-i18n="drivers.description">Turn your daily driving into income. Join campaigns, complete simple tasks, and get rewarded.</p>
                 <div class="section-block__content-points">
                     <ul>
-                        <li><i class="fa-solid fa-check"></i> No upfront costs</li>
-                        <li><i class="fa-solid fa-check"></i> Flexible schedule</li>
-                        <li><i class="fa-solid fa-check"></i> Simple tasks, real rewards</li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="drivers.point1">No upfront costs</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="drivers.point2">Flexible schedule</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="drivers.point3">Simple tasks, real rewards</span></li>
                     </ul>
                 </div>
             </div>
@@ -120,14 +147,14 @@
     <section class="section-block fleet" id="fleet">
         <div class="section-block__content wrapper">
             <div>
-                <p class="lable">for fleet owners</p>
-                <h1 class="section-block__content--title">Manage your fleet and maximize earnings</h1>
-                <p class="section-block__content--description">Register your fleet, and drivers, and track performance<br />from one powerful dashboard.</p>
+                <p class="lable" data-i18n="fleet.label">for fleet owners</p>
+                <h2 class="section-block__content--title" data-i18n="fleet.title">Manage your fleet and maximize earnings</h2>
+                <p class="section-block__content--description" data-i18n="fleet.description">Register your fleet and drivers, and track performance from one powerful dashboard.</p>
                 <div class="section-block__content-points">
                     <ul>
-                        <li><i class="fa-solid fa-check"></i> Real-time fleet tracking</li>
-                        <li><i class="fa-solid fa-check"></i> Automated driver payouts</li>
-                        <li><i class="fa-solid fa-check"></i> Centralized performance dashboard</li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="fleet.point1">Real-time fleet tracking</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="fleet.point2">Automated driver payouts</span></li>
+                        <li><i class="fa-solid fa-check"></i> <span data-i18n="fleet.point3">Centralized performance dashboard</span></li>
                     </ul>
                 </div>
                 <!-- <form id="fleet-link-form" class="fleet-link-form">
@@ -138,39 +165,39 @@
                     <button type="submit" class="contact-submit fleet__btn">Get Link</button>
                 </form> -->
             </div>
-            <div class="img fleet-img"></div>
+            <div class="img fleet-img" role="img" aria-label="Fleet management dashboard" data-i18n-aria-label="images.fleet"></div>
         </div>
     </section>
 
     <section id="how-it-works">
         <div class="wrapper how-it-works__content">
-            <h2 class="title">How It Works</h2>
+            <h2 class="title" data-i18n="how.title">How It Works</h2>
             <div class="line"></div>
-            <p class="description">Simple steps, powerful impact</p>
+            <p class="description" data-i18n="how.description">Simple steps, powerful impact</p>
             <div class="how-it-works__switch">
-                <button class="switch-btn active" data-target="ads">Advertisers</button>
-                <button class="switch-btn" data-target="drivers">Drivers</button>
-                <button class="switch-btn" data-target="fleet">Fleet Owners</button>
+                <button class="switch-btn active" data-target="ads" data-i18n="how.advertisers">Advertisers</button>
+                <button class="switch-btn" data-target="drivers" data-i18n="how.drivers">Drivers</button>
+                <button class="switch-btn" data-target="fleet" data-i18n="how.fleet">Fleet Owners</button>
             </div>
 
             <!-- ADVERTISERS -->
             <div class="how-it-works__steps" id="how-it-works__ads">
                 <div>
                     <div><i class="fa-solid fa-crosshairs"></i></div>
-                    <h3>Create Campaign</h3>
-                    <p>Set your goals, budget, and target audience.</p>
+                    <h3 data-i18n="how.ads1.title">Create Campaign</h3>
+                    <p data-i18n="how.ads1.description">Set your goals, budget, and target audience.</p>
                 </div>
                 <div class="vertical-line"></div>
                 <div>
                     <div><i class="fa-solid fa-bullhorn"></i></div>
-                    <h3>Launch & Go Live</h3>
-                    <p>We install wraps and get your ads on the road.</p>
+                    <h3 data-i18n="how.ads2.title">Launch &amp; Go Live</h3>
+                    <p data-i18n="how.ads2.description">We install wraps and get your ads on the road.</p>
                 </div>
                 <div class="vertical-line"></div>
                 <div>
                     <div><i class="fa-solid fa-chart-area"></i></div>
-                    <h3>Track & Optimize</h3>
-                    <p>Monitor performance and improve results in real time.</p>
+                    <h3 data-i18n="how.ads3.title">Track &amp; Optimize</h3>
+                    <p data-i18n="how.ads3.description">Monitor performance and improve results in real time.</p>
                 </div>
             </div>
 
@@ -178,26 +205,26 @@
             <div class="how-it-works__steps" id="how-it-works__drivers" style="display:none;">
                 <div>
                     <div><i class="fa-solid fa-user-plus"></i></div>
-                    <h3>Sign Up</h3>
-                    <p>Create your profile and add your car.</p>
+                    <h3 data-i18n="how.driver1.title">Sign Up</h3>
+                    <p data-i18n="how.driver1.description">Create your profile and add your car.</p>
                 </div>
                 <div class="vertical-line"></div>
                 <div>
                     <div><i class="fa-solid fa-list-check"></i></div>
-                    <h3>Choose Campaign</h3>
-                    <p>Pick campaigns that fit your daily routes.</p>
+                    <h3 data-i18n="how.driver2.title">Choose Campaign</h3>
+                    <p data-i18n="how.driver2.description">Pick campaigns that fit your daily routes.</p>
                 </div>
                 <div class="vertical-line"></div>
                 <div>
                     <div><i class="fa-solid fa-spray-can"></i></div>
-                    <h3>Install Wrap</h3>
-                    <p>Get your car wrapped professionally.</p>
+                    <h3 data-i18n="how.driver3.title">Install Wrap</h3>
+                    <p data-i18n="how.driver3.description">Get your car wrapped professionally.</p>
                 </div>
                 <div class="vertical-line"></div>
                 <div>
                     <div><i class="fa-solid fa-dollar-sign"></i></div>
-                    <h3>Drive & Earn</h3>
-                    <p>Earn money while driving as usual.</p>
+                    <h3 data-i18n="how.driver4.title">Drive &amp; Earn</h3>
+                    <p data-i18n="how.driver4.description">Earn money while driving as usual.</p>
                 </div>
             </div>
 
@@ -205,26 +232,26 @@
             <div class="how-it-works__steps" id="how-it-works__fleet" style="display:none;">
                 <div>
                     <div><i class="fa-solid fa-truck"></i></div>
-                    <h3>Add Your Fleet</h3>
-                    <p>Register multiple vehicles in minutes.</p>
+                    <h3 data-i18n="how.fleet1.title">Add Your Fleet</h3>
+                    <p data-i18n="how.fleet1.description">Register multiple vehicles in minutes.</p>
                 </div>
                 <div class="vertical-line"></div>
                 <div>
                     <div><i class="fa-solid fa-handshake"></i></div>
-                    <h3>Get Campaigns</h3>
-                    <p>Receive offers from active advertisers.</p>
+                    <h3 data-i18n="how.fleet2.title">Get Campaigns</h3>
+                    <p data-i18n="how.fleet2.description">Receive offers from active advertisers.</p>
                 </div>
                 <div class="vertical-line"></div>
                 <div>
                     <div><i class="fa-solid fa-gauge"></i></div>
-                    <h3>Manage Easily</h3>
-                    <p>Track vehicles, campaigns, and earnings.</p>
+                    <h3 data-i18n="how.fleet3.title">Manage Easily</h3>
+                    <p data-i18n="how.fleet3.description">Track vehicles, campaigns, and earnings.</p>
                 </div>
                 <div class="vertical-line"></div>
                 <div>
                     <div><i class="fa-solid fa-coins"></i></div>
-                    <h3>Earn More</h3>
-                    <p>Turn your fleet into a steady income stream.</p>
+                    <h3 data-i18n="how.fleet4.title">Earn More</h3>
+                    <p data-i18n="how.fleet4.description">Turn your fleet into a steady income stream.</p>
                 </div>
             </div>
         </div>
@@ -233,135 +260,136 @@
     <section id="about-us">
         <div class="wrapper about-us__block">
             <div class="about-us__content">
-                <p class="lable">About us</p>
-                <h2 class="section-block__content--title about-us__content--title">Driving Brands Forward<br />Through Every Drive</h2>
-                <p class="section-block__content--description">WrapGo is a car advertising platform that connects brands with thousands of drivers and fleet owners.<br />We turn everyday drives into powerful brand impressions, delivering measurable results and real impact.</p>
+                <p class="lable" data-i18n="about.label">About us</p>
+                <h2 class="section-block__content--title about-us__content--title" data-i18n="about.title">Driving Brands Forward Through Every Drive</h2>
+                <p class="section-block__content--description" data-i18n="about.description">WrapGo is a car advertising platform that connects brands with thousands of drivers and fleet owners. We turn everyday drives into powerful brand impressions, delivering measurable results and real impact.</p>
                 <div class="about-us__content--points">
                     <div>
                         <div><i class="fa-solid fa-crosshairs"></i></div>
                         <div class="points-content">
-                            <p class="sub-title" align="left">Our Mission</p>
-                            <p class="sub-description">Empower brands to grow through smart, mobile advertising.</p>
+                            <p class="sub-title" align="left" data-i18n="about.mission.title">Our Mission</p>
+                            <p class="sub-description" data-i18n="about.mission.description">Empower brands to grow through smart, mobile advertising.</p>
                         </div>
                     </div>
                     <div>
                         <div><i class="fa-solid fa-users"></i></div>
                         <div class="points-content">
-                            <p class="sub-title">Our Vision</p>
-                            <p class="sub-description">To be the leading global platform for car advertising.</p>
+                            <p class="sub-title" data-i18n="about.vision.title">Our Vision</p>
+                            <p class="sub-description" data-i18n="about.vision.description">To be the leading global platform for car advertising.</p>
                         </div>  
                     </div>
                     <div>
                         <div><i class="fa-solid fa-user-shield"></i></div>
                         <div class="points-content">
-                            <p class="sub-title">Our Values</p>
-                            <p class="sub-description">Transparency, trust, and long-term partnerships.</p>
+                            <p class="sub-title" data-i18n="about.values.title">Our Values</p>
+                            <p class="sub-description" data-i18n="about.values.description">Transparency, trust, and long-term partnerships.</p>
                         </div>
                     </div>
                     <div>
                         <div><i class="fa-solid fa-chart-line"></i></div>
                         <div class="points-content">
-                            <p class="sub-title">Our Commitment</p>
-                            <p class="sub-description">Innovation, quality, and measurable growth.</p>
+                            <p class="sub-title" data-i18n="about.commitment.title">Our Commitment</p>
+                            <p class="sub-description" data-i18n="about.commitment.description">Innovation, quality, and measurable growth.</p>
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="img about-us__img"></div>
+            <div class="img about-us__img" aria-hidden="true"></div>
         </div>
     </section>
 
     <section id="contact">
         <div class="wrapper contact-layout">
             <div class="contact-card">
-                <h2 class="section-block__content--title">Let's Work Together</h2>
-                <p class="section-block__content--description">Have a question or want to launch a campaign? We'd love to hear from you.</p>
+                <h2 class="section-block__content--title" data-i18n="contact.title">Let&#39;s Work Together</h2>
+                <p class="section-block__content--description" data-i18n="contact.description">Have a question or want to launch a campaign? We&#39;d love to hear from you.</p>
                 <form class="contact-form" action="#" method="post">
                     <div class="contact-form__row">
-                        <input id="name" type="text" name="name" placeholder="Full Name" required class="contact-input" />
-                        <input id="email" type="email" name="email" placeholder="Email Address" required class="contact-input" />
+                        <input id="name" type="text" name="name" placeholder="Full Name" aria-label="Full Name" data-i18n-placeholder="contact.name" data-i18n-aria-label="contact.name" required class="contact-input" />
+                        <input id="email" type="email" name="email" placeholder="Email Address" aria-label="Email Address" data-i18n-placeholder="contact.email" data-i18n-aria-label="contact.email" required class="contact-input" />
                     </div>
-                    <select name="interest" class="contact-input contact-select" required>
-                        <option value="" selected disabled>I'm interested in</option>
-                        <option value="advertising">Advertising Campaign</option>
-                        <option value="driver">Becoming a Driver</option>
-                        <option value="fleet">Fleet Partnership</option>
-                        <option value="other">Other</option>
+                    <select name="interest" class="contact-input contact-select" aria-label="I&#39;m interested in" data-i18n-aria-label="contact.interest" required>
+                        <option value="" selected disabled data-i18n="contact.interest">I&#39;m interested in</option>
+                        <option value="advertising" data-i18n="contact.advertising">Advertising Campaign</option>
+                        <option value="driver" data-i18n="contact.driver">Becoming a Driver</option>
+                        <option value="fleet" data-i18n="contact.fleet">Fleet Partnership</option>
+                        <option value="other" data-i18n="contact.other">Other</option>
                     </select>
-                    <textarea name="message" placeholder="Message" required class="contact-textarea"></textarea>
-                    <button type="submit" class="contact-submit"><i class="fa-regular fa-paper-plane"></i>Send Message</button>
+                    <textarea name="message" placeholder="Message" aria-label="Message" data-i18n-placeholder="contact.message" data-i18n-aria-label="contact.message" required class="contact-textarea"></textarea>
+                    <button type="submit" class="contact-submit"><i class="fa-regular fa-paper-plane"></i><span data-i18n="contact.send">Send Message</span></button>
                 </form>
             </div>
-            <div class="contact-details" aria-label="Contact details">
+            <div class="contact-details" aria-label="Contact details" data-i18n-aria-label="contact.details">
                 <div class="contact-details__item">
                     <div class="contact-details__icon"><i class="fa-regular fa-envelope"></i></div>
                     <div>
-                        <p class="contact-details__label">Email</p>
+                        <p class="contact-details__label" data-i18n="contact.emailLabel">Email</p>
                         <p class="contact-details__value">support@wrapgo.am</p>
                     </div>
                 </div>
                 <div class="contact-details__item">
                     <div class="contact-details__icon"><i class="fa-solid fa-phone"></i></div>
                     <div>
-                        <p class="contact-details__label">Phone</p>
+                        <p class="contact-details__label" data-i18n="contact.phone">Phone</p>
                         <p class="contact-details__value">+374 55 604 644</p>
                     </div>
                 </div>
                 <div class="contact-details__item">
                     <div class="contact-details__icon"><i class="fa-solid fa-location-dot"></i></div>
                     <div>
-                        <p class="contact-details__label">Location</p>
-                        <p class="contact-details__value">Avetis Aharonyan 12<br />Yerevan, Armenia</p>
+                        <p class="contact-details__label" data-i18n="contact.location">Location</p>
+                        <p class="contact-details__value" data-i18n="contact.address">Avetis Aharonyan 12, Yerevan, Armenia</p>
                     </div>
                 </div>
                 <div class="contact-details__item">
                     <div class="contact-details__icon"><i class="fa-regular fa-clock"></i></div>
                     <div>
-                        <p class="contact-details__label">Working Hours</p>
-                        <p class="contact-details__value">Mon - Fri: 9:00 AM - 6:00 PM</p>
+                        <p class="contact-details__label" data-i18n="contact.hours">Working Hours</p>
+                        <p class="contact-details__value" data-i18n="contact.hoursValue">Mon - Fri: 9:00 AM - 6:00 PM</p>
                     </div>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
     <div class="contact-popup" id="contact-popup" role="status" aria-live="polite">
-        <p id="contact-popup-text">Message was sent successfully.</p>
+        <p id="contact-popup-text" data-i18n="contact.success">Message was sent successfully.</p>
     </div>
 
     <footer class="footer" id="footer">
         <div class="wrapper footer__content">
             <div class="footer__brand">
                 <a class="logo" href="#">Wrap<span>Go</span></a>
-                <p>We connect advertisers, drivers, and fleet owners to build measurable outdoor campaigns that move with your audience.</p>
+                <p data-i18n="footer.description">We connect advertisers, drivers, and fleet owners to build measurable outdoor campaigns that move with your audience.</p>
             </div>
 
             <div class="footer__column">
-                <h4>Quick Links</h4>
-                <a href="#advertisers">Advertisers</a>
-                <a href="#drivers">Drivers</a>
-                <a href="#fleet">Fleet Owners</a>
-                <a href="#how-it-works">How It Works</a>
+                <h2 data-i18n="footer.quickLinks">Quick Links</h2>
+                <a href="#advertisers" data-i18n="nav.advertisers">Advertisers</a>
+                <a href="#drivers" data-i18n="nav.drivers">Drivers</a>
+                <a href="#fleet" data-i18n="how.fleet">Fleet Owners</a>
+                <a href="#how-it-works" data-i18n="how.title">How It Works</a>
             </div>
 
             <div class="footer__column">
-                <h4>Company</h4>
-                <a href="#about-us">About Us</a>
-                <a href="#contact">Contact</a>
-                <a href="/app?view=privacy">Privacy Policy</a>
-                <a href="/app?view=terms">Terms of Service</a>
+                <h2 data-i18n="footer.company">Company</h2>
+                <a href="#about-us" data-i18n="nav.about">About us</a>
+                <a href="#contact" data-i18n="nav.contact">Contact</a>
+                <a href="/app?view=privacy" data-i18n="footer.privacy">Privacy Policy</a>
+                <a href="/app?view=terms" data-i18n="footer.terms">Terms of Service</a>
             </div>
 
             <div class="footer__column footer__contact">
-                <h4>Contact</h4>
+                <h2 data-i18n="nav.contact">Contact</h2>
                 <p><i class="fa-regular fa-envelope"></i> support@wrapgo.am</p>
                 <p><i class="fa-solid fa-phone"></i> +374 55 604 644</p>
-                <p><i class="fa-solid fa-location-dot"></i> Avetis Aharonyan 12, Yerevan</p>
+                <p><i class="fa-solid fa-location-dot"></i> <span data-i18n="contact.shortAddress">Avetis Aharonyan 12, Yerevan</span></p>
             </div>
         </div>
 
         <div class="wrapper footer__bottom">
-            <p>© 2026 WrapGo. All rights reserved.</p>
+            <p data-i18n="footer.copyright">© 2026 WrapGo. All rights reserved.</p>
             <div class="footer__social">
                 <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
                 <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -370,6 +398,7 @@
         </div>
     </footer>
 
+    <script src="/landing/i18n.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const nav = document.querySelector('.nav');
@@ -389,8 +418,9 @@
                 ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
                 : null;
 
-        const showContactPopup = (message, type = 'success') => {
-            contactPopupText.textContent = message;
+        const showContactPopup = (messageKey, fallback, type = 'success') => {
+            contactPopupText.dataset.i18n = messageKey;
+            contactPopupText.textContent = window.landingI18n.t(messageKey, fallback);
             contactPopup.classList.remove('is-success', 'is-error', 'is-visible');
             contactPopup.classList.add(type === 'error' ? 'is-error' : 'is-success');
 
@@ -460,15 +490,17 @@
             event.preventDefault();
 
             const submitBtn = contactForm.querySelector('.contact-submit');
+            submitBtn.disabled = true;
+            await window.landingI18n.ready;
             const formData = new FormData(contactForm);
             const name = String(formData.get('name') || '').trim();
             const email = String(formData.get('email') || '').trim();
             const interest = String(formData.get('interest') || '').trim();
             const message = String(formData.get('message') || '').trim();
 
-            submitBtn.disabled = true;
-            const originalBtnText = submitBtn.innerHTML;
-            submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>Sending...';
+            const buttonText = submitBtn.querySelector('[data-i18n]');
+            buttonText.dataset.i18n = 'contact.sending';
+            buttonText.textContent = window.landingI18n.t('contact.sending', 'Sending...');
 
             try {
                 const response = await fetch(`${SUPABASE_URL}/functions/v1/contact-form`, {
@@ -489,13 +521,15 @@
                     throw new Error('Contact form request failed');
                 }
 
-                showContactPopup('Message was sent successfully.', 'success');
+                showContactPopup('contact.success', 'Message was sent successfully.');
                 contactForm.reset();
             } catch (error) {
-                showContactPopup('Failed to send message. Please try again.', 'error');
+                console.error('Contact form submission failed:', error);
+                showContactPopup('contact.error', 'Failed to send message. Please try again.', 'error');
             } finally {
                 submitBtn.disabled = false;
-                submitBtn.innerHTML = originalBtnText;
+                buttonText.dataset.i18n = 'contact.send';
+                buttonText.textContent = window.landingI18n.t('contact.send', 'Send Message');
             }
         });
 
@@ -504,7 +538,7 @@
             event.preventDefault();
 
             if (!supabaseClient) {
-                showContactPopup('Supabase is not configured. Add URL and ANON KEY in script.', 'error');
+                showContactPopup('contact.fleetUnavailable', 'Registration service is unavailable. Please try again later.', 'error');
                 return;
             }
 
@@ -513,7 +547,7 @@
             const fleetEmail = String(emailInput.value || '').trim().toLowerCase();
 
             if (!fleetEmail) {
-                showContactPopup('Please enter a valid email.', 'error');
+                showContactPopup('contact.fleetInvalidEmail', 'Please enter a valid email.', 'error');
                 return;
             }
 
@@ -538,10 +572,11 @@
                     throw error;
                 }
 
-                showContactPopup('Registration link was sent successfully.', 'success');
+                showContactPopup('contact.fleetSuccess', 'Registration link was sent successfully.');
                 fleetLinkForm.reset();
             } catch (error) {
-                showContactPopup(error.message || 'Failed to send registration link.', 'error');
+                console.error('Fleet registration request failed:', error);
+                showContactPopup('contact.fleetError', 'Failed to send registration link. Please try again.', 'error');
             } finally {
                 submitBtn.disabled = false;
                 submitBtn.innerHTML = originalBtnText;
