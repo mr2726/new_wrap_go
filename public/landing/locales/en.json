@@ -22,7 +22,7 @@
   "hero": {
     "titlePrefix": "Turn Every Car Into a",
     "titleHighlight": "Moving Billboard",
-    "description": "WrapGo connects brands with real-world visibility through car-based advertising. Choose your path below.",
+    "description": "Advertise your brand on cars driving across Yerevan every day. Choose your target zones, manage your budget, and track campaign performance in real time.",
     "cta": "Launch Campaign"
   },
   "images": {
@@ -31,17 +31,17 @@
     "fleet": "Fleet management dashboard"
   },
   "benefits": {
-    "visibility": { "title": "High Visibility", "description": "Reach thousands of people every day across the city with moving ads." },
-    "cost": { "title": "Cost-Effective", "description": "More affordable and efficient than traditional billboards and digital ads." },
-    "targeting": { "title": "Targeted Exposure", "description": "Show your brand in the right places where your audience lives and moves." }
+    "visibility": { "title": "Targeted Zones", "description": "Choose the areas of Yerevan where you want your brand to be seen." },
+    "cost": { "title": "GPS Tracking", "description": "Track vehicle movement, distance covered, and time spent in selected zones." },
+    "targeting": { "title": "Measurable Results", "description": "Get reports on active vehicles, distance covered, and estimated ad impressions." }
   },
   "advertisers": {
-    "label": "for advertisers",
-    "title": "Launch high-impact campaigns",
-    "description": "Advertise in the real world using moving vehicles. Reach your audience where they live, work and travel.",
-    "point1": "City-wide coverage",
-    "point2": "Measurable performance",
-    "point3": "Flexible campaign setup"
+    "label": "FOR ADVERTISERS",
+    "title": "Advertising That Moves With Your Audience",
+    "description": "Choose the number of vehicles, target zones, and campaign duration. WrapGo handles production, installation, and removal of your advertising wraps. Track everything from one dashboard.",
+    "point1": "Targeted advertising zones",
+    "point2": "Real-time GPS tracking",
+    "point3": "Detailed campaign reports"
   },
   "drivers": {
     "label": "for drivers",
@@ -60,14 +60,14 @@
     "point3": "Centralized performance dashboard"
   },
   "how": {
-    "title": "How It Works",
-    "description": "Simple steps, powerful impact",
+    "title": "How WrapGo Works",
+    "description": "Three simple steps to launch your campaign.",
     "advertisers": "Advertisers",
     "drivers": "Drivers",
     "fleet": "Fleet Owners",
-    "ads1": { "title": "Create Campaign", "description": "Set your goals, budget, and target audience." },
-    "ads2": { "title": "Launch & Go Live", "description": "We install wraps and get your ads on the road." },
-    "ads3": { "title": "Track & Optimize", "description": "Monitor performance and improve results in real time." },
+    "ads1": { "title": "Create Your Campaign", "description": "Choose the vehicle class, number of cars, target zones, and campaign duration." },
+    "ads2": { "title": "We Handle the Installation", "description": "WrapGo selects suitable drivers and manages the production and installation of your advertising wraps." },
+    "ads3": { "title": "Track Your Results", "description": "Monitor vehicle movement, distance covered, and key campaign metrics from your dashboard." },
     "driver1": { "title": "Sign Up", "description": "Create your profile and add your car." },
     "driver2": { "title": "Choose Campaign", "description": "Pick campaigns that fit your daily routes." },
     "driver3": { "title": "Install Wrap", "description": "Get your car wrapped professionally." },
@@ -87,8 +87,8 @@
     "commitment": { "title": "Our Commitment", "description": "Innovation, quality, and measurable growth." }
   },
   "contact": {
-    "title": "Let's Work Together",
-    "description": "Have a question or want to launch a campaign? We'd love to hear from you.",
+    "title": "Ready to Get Your Brand on the Road?",
+    "description": "Contact our team to discuss your advertising goals and get a tailored campaign proposal.",
     "name": "Full Name",
     "email": "Email Address",
     "interest": "I'm interested in",
