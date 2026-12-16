@@ -112,7 +112,12 @@
     "fleetUnavailable": "Registration service is unavailable. Please try again later.",
     "fleetInvalidEmail": "Please enter a valid email.",
     "fleetSuccess": "Registration link was sent successfully.",
-    "fleetError": "Failed to send registration link. Please try again."
+    "fleetError": "Failed to send registration link. Please try again.",
+    "emailValue": "support@wrapgo.am",
+    "phoneValue": "+374 55 604 644",
+    "telegramLabel": "Telegram",
+    "instagramLabel": "Instagram",
+    "linkedinLabel": "LinkedIn"
   },
   "footer": {
     "description": "We connect advertisers, drivers, and fleet owners to build measurable outdoor campaigns that move with your audience.",

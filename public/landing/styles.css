@@ -247,6 +247,19 @@ body{
     font-family: 'Lufga', sans-serif;
     color: var(--text-color);
 }
+
+/* Mobile base font size adjustment */
+@media (max-width: 768px) {
+  * {
+    font-size: 11px;
+  }
+}
+
+@media (max-width: 480px) {
+  * {
+    font-size: 10px;
+  }
+}
 body{
     overflow-x: hidden;
 }
@@ -255,6 +268,23 @@ body{
   width: min(132em, calc(100% - 2em));
     margin: 0 auto;
     padding: 0 1em;
+}
+
+/* Mobile padding adjustments */
+@media (max-width: 768px) {
+  .wrapper {
+    width: calc(100% - 2em);
+    padding: 0 1em;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrapper {
+    width: calc(100% - 1.6em);
+    padding: 0 0.8em;
+    margin: 0 auto;
+  }
 }
 
 .row-center{
@@ -493,9 +523,23 @@ nav{
     padding-top: 10em;
     display: flex;
     align-items: center;
-    /* background-color: #02080c; */
+    padding-left: 1em;
+    padding-right: 1em;
     z-index: 1;
-    /* overflow: hidden; */
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding-left: 1.2em;
+    padding-right: 1.2em;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding-left: 1em;
+    padding-right: 1em;
+  }
 }
 
 
@@ -613,6 +657,18 @@ nav{
     /* margin-bottom: 20em; */
 }
 
+@media (max-width: 768px) {
+  .section-block {
+    padding: clamp(2.5em, 4vw, 3.5em) 1.2em;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-block {
+    padding: clamp(2.5em, 4vw, 3.5em) 1em;
+  }
+}
+
 .section-block__content{
     display: flex;
     flex-direction: row;
@@ -680,17 +736,32 @@ nav{
 
 .app-img{
   background-image: url(./assets/phone.PNG);
+  background-size: contain;
 }
 .dashboard-img{
   background-image: url(./assets/dashboard.png);
+  background-size: contain;
 }
 .fleet-img{
   background-image: url(./assets/fleet.png);
+  background-size: contain;
 }
 
 #how-it-works{
   padding: 4em 2em;
   background-color: var(--background-color);
+}
+
+@media (max-width: 768px) {
+  #how-it-works {
+    padding: 3.5em 1.2em;
+  }
+}
+
+@media (max-width: 480px) {
+  #how-it-works {
+    padding: 2.5em 1em;
+  }
 }
 
 .how-it-works__content {
@@ -818,7 +889,20 @@ nav{
   justify-content: space-between;
   align-items: center;
   gap: clamp(2em, 4vw, 6em);
-  padding: clamp(4em, 8vw, 12em) 1em;
+  padding: clamp(4em, 8vw, 12em) 1.5em;
+  padding: 20px 0 !important;
+}
+
+@media (max-width: 768px) {
+  .about-us__block {
+    padding: clamp(4em, 7vw, 6em) 1.2em;
+  }
+}
+
+@media (max-width: 480px) {
+  .about-us__block {
+    padding: clamp(2.5em, 5vw, 4em) 1em;
+  }
 }
 
 .about-us__content h2, .about-us__content .description{
@@ -911,11 +995,36 @@ nav{
   padding: clamp(4em, 8vw, 8em) 0;
 }
 
+@media (max-width: 768px) {
+  #contact {
+    padding: clamp(3.5em, 6vw, 6em) 1em;
+  }
+}
+
+@media (max-width: 480px) {
+  #contact {
+    padding: clamp(2.5em, 5vw, 4em) 0.8em;
+  }
+}
+
 .contact-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
   gap: 2.4em;
   align-items: stretch;
+  padding: 0 1em;
+}
+
+@media (max-width: 768px) {
+  .contact-layout {
+    padding: 0 1.2em;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-layout {
+    padding: 0 0.8em;
+  }
 }
 
 .contact-card {
@@ -1042,6 +1151,11 @@ nav{
   transform: none;
 }
 
+.contact-submit span{
+  
+  color: var(--background-color);
+}
+
 .contact-popup {
   position: fixed;
   right: 2em;
@@ -1137,7 +1251,19 @@ nav{
 .footer {
   background: linear-gradient(180deg, rgba(2, 8, 12, 1) 0%, rgba(6, 14, 20, 1) 100%);
   border-top: 1px solid rgba(148, 163, 184, 0.2);
-  padding: 5em 0 2.2em;
+  padding: 5em 1em 2.2em;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 4.5em 1.2em 2.3em;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 3.5em 1em 2em;
+  }
 }
 
 .footer__content {
@@ -1238,6 +1364,19 @@ nav{
 
 #about-us{
   background-color: var(--block-bg);
+  padding: 0 1.5em;
+}
+
+@media (max-width: 768px) {
+  #about-us {
+    padding: 0 1.2em;
+  }
+}
+
+@media (max-width: 480px) {
+  #about-us {
+    padding: 0 1em;
+  }
 }
 
 .input{
@@ -1343,21 +1482,23 @@ nav{
     width: 100%;
     justify-content: center;
     flex-wrap: wrap;
-    padding: 0.5em;
-    gap: 0.3em;
+    padding: 0.6em;
+    gap: 0.4em;
     background: linear-gradient(135deg, rgba(22, 27, 34, 0.8) 0%, rgba(22, 27, 34, 0.6) 100%);
     border: 1px solid rgba(57, 255, 20, 0.15);
+    border-radius: 12px;
   }
 
   .switch-btn {
-    padding: 0.7em 1.5em;
-    font-size: 1.2em;
+    padding: 0.8em 1.6em;
+    font-size: 1.3em;
     flex: 1 1 auto;
-    min-width: 100px;
-    max-width: calc(33.333% - 0.2em);
-    border-radius: 12px;
+    min-width: 110px;
+    max-width: calc(33.333% - 0.3em);
+    border-radius: 10px;
     font-weight: 600;
     letter-spacing: 0.5px;
+    line-height: 1.2;
   }
 
   .switch-btn:hover:not(.active) {
@@ -1366,8 +1507,8 @@ nav{
 
   .how-it-works__steps {
     flex-direction: column;
-    gap: 1.2em;
-    margin-top: 2.5em;
+    gap: 1.3em;
+    margin-top: 2.8em;
   }
 
   .vertical-line {
@@ -1376,9 +1517,9 @@ nav{
 
   .how-it-works__steps div {
     width: 100%;
-    padding: 1.5em;
+    padding: 1.6em;
     background: linear-gradient(135deg, rgba(22, 27, 34, 0.8) 0%, rgba(22, 27, 34, 0.5) 100%);
-    border-radius: 14px;
+    border-radius: 12px;
     border: 1px solid rgba(57, 255, 20, 0.15);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
     transition: background 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
@@ -1404,25 +1545,27 @@ nav{
   }
 
   .how-it-works__steps div div {
-    width: 55px;
-    height: 55px;
-    margin-bottom: 1.2em;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1.3em;
     background: linear-gradient(135deg, rgba(57, 255, 20, 0.12) 0%, rgba(57, 255, 20, 0.05) 100%);
     border: 1px solid rgba(57, 255, 20, 0.25);
     display: flex;
     align-items: center;
     justify-content: center;
+    border-radius: 12px;
   }
 
   .how-it-works__steps div h3 {
-    font-size: 1.6em;
+    font-size: 1.7em;
     font-weight: 700;
-    margin-bottom: 0.5em;
+    margin-bottom: 0.6em;
+    line-height: 1.3;
   }
 
   .how-it-works__steps div p {
-    font-size: 1em;
-    line-height: 1.5;
+    font-size: 1.15em;
+    line-height: 1.6;
     color: rgba(148, 163, 184, 0.9);
   }
 
@@ -1483,28 +1626,29 @@ nav{
 
   .nav-links li a {
     display: block;
-    padding: 0.9em 0;
-    font-size: clamp(1.2em, 2vw, 1.4em);
+    padding: 1em 0;
+    font-size: clamp(1.3em, 2.5vw, 1.5em);
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    line-height: 1.4;
   }
 
   .nav-cta {
     display: flex;
     align-items: center;
     gap: 1em;
-    padding-top: 1.2em;
+    padding-top: 1.4em;
     width: 100%;
     flex-wrap: wrap;
   }
 
   .logo {
-    font-size: clamp(1.6em, 2vw, 2em);
+    font-size: clamp(1.6em, 2.3vw, 2em);
     margin-right: 0;
   }
 
   .hero {
     min-height: 100vh;
-    padding-top: clamp(6em, 10vw, 8em);
+    padding-top: clamp(6.5em, 11vw, 8.5em);
     background-position: 80% center;
   }
 
@@ -1514,18 +1658,27 @@ nav{
 
   .hero-content {
     padding-top: 0;
-    margin-bottom: clamp(6em, 8vw, 8em);
+    margin-bottom: clamp(7em, 10vw, 9em);
     width: 100%;
   }
 
   .hero-content h1 {
-    font-size: clamp(2em, 6vw, 4rem);
+    font-size: clamp(2.2em, 6.5vw, 4.2rem);
     max-width: 100%;
+    line-height: 1.15;
   }
 
   .hero-content p {
-    font-size: clamp(1em, 2.5vw, 1.2em);
+    font-size: clamp(1.1em, 2.8vw, 1.3em);
     max-width: 100%;
+    line-height: 1.6;
+    margin-top: 1.4em;
+  }
+
+  .hero-content .cta {
+    margin-top: 2em;
+    font-size: clamp(1.2em, 2vw, 1.4em);
+    padding: 0.9em 2em;
   }
 
 
@@ -1537,58 +1690,80 @@ nav{
     transform: none;
     left: 0;
     bottom: auto;
-    margin-top: 2em;
-    gap: 1em;
+    margin-top: 2.3em;
+    gap: 1.2em;
   }
 
   .info-block {
     width: 100%;
-    padding: clamp(1em, 2vw, 1.5em);
+    padding: clamp(1.2em, 2.5vw, 1.6em);
     flex-direction: column;
     text-align: center;
+    gap: 0.9em;
   }
 
   .info-block i {
     margin-right: 0;
-    margin-bottom: 0.5em;
+    margin-bottom: 0.4em;
+    font-size: clamp(2.2em, 4.5vw, 2.8em);
+  }
+
+  .info-block--content h2 {
+    font-size: clamp(1.3em, 2.5vw, 1.6em);
+    line-height: 1.3;
+  }
+
+  .info-block--content p {
+    font-size: clamp(1em, 2vw, 1.2em);
+    line-height: 1.5;
   }
 
   .section-block {
     min-height: auto;
     height: auto;
-    padding: clamp(2em, 3vw, 3em) 0.5em;
+    padding: clamp(2.5em, 4vw, 3.5em) 0.5em;
   }
 
   .section-block__content {
     flex-direction: column;
-    gap: clamp(1.5em, 3vw, 2.5em);
+    gap: clamp(1.6em, 3.5vw, 2.6em);
   }
 
   .section-block__content--title {
-    font-size: clamp(1.6em, 4vw, 2.8em);
+    font-size: clamp(1.7em, 4.5vw, 3em);
     max-width: 100%;
     text-align: center;
+    line-height: 1.25;
   }
 
   .section-block__content--description {
-    font-size: clamp(1em, 2vw, 1.2em);
+    font-size: clamp(1.1em, 2.3vw, 1.3em);
     max-width: 100%;
     text-align: center;
+    line-height: 1.6;
   }
 
   .lable {
-    font-size: clamp(1em, 1.5vw, 1.2em);
+    font-size: clamp(1.1em, 1.8vw, 1.3em);
+    margin-bottom: 0.9em;
   }
 
   .section-block__content-points {
-    margin-top: 1.5em;
-    margin-bottom: 2em;
+    margin-top: 1.7em;
+    margin-bottom: 2.3em;
     width: 100%;
   }
 
   .section-block__content-points ul li {
-    font-size: clamp(1em, 2vw, 1.3em);
+    font-size: clamp(1.1em, 2.2vw, 1.4em);
     justify-content: flex-start;
+    margin-bottom: 1em;
+    line-height: 1.5;
+  }
+
+  .section-block__content-points ul li i {
+    font-size: clamp(1.4em, 2.2vw, 1.7em);
+    margin-right: 0.7em;
   }
 
   .img {
@@ -1597,64 +1772,75 @@ nav{
   }
 
   .cta-link {
-    font-size: clamp(1em, 1.8vw, 1.2em);
+    font-size: clamp(1.1em, 2vw, 1.3em);
     margin-right: 0;
-    margin-bottom: 0.5em;
+    margin-bottom: 0.6em;
+    line-height: 1.4;
   }
 
   .contact-card {
     width: 100%;
-    padding: 2em 1.4em;
+    padding: 2.1em 1.5em;
   }
 
   .contact-layout {
     grid-template-columns: 1fr;
-    gap: 1.4em;
+    gap: 1.6em;
   }
 
   .contact-details {
     border-left: none;
     border-top: 1px solid rgba(148, 163, 184, 0.24);
     padding-left: 0;
-    padding-top: 1.4em;
-    gap: 1em;
+    padding-top: 1.6em;
+    gap: 1.2em;
   }
 
   .contact-form__row {
     grid-template-columns: 1fr;
-    gap: 0.8em;
+    gap: 0.9em;
   }
 
   .contact-input,
   .contact-textarea,
   .contact-submit {
-    font-size: 1.6em;
+    font-size: 1.5em;
+    border-radius: 9px;
+    padding: 0.9em 1.1em;
+    line-height: 1.4;
   }
 
   .contact-textarea {
-    min-height: 7.2em;
+    min-height: 7.5em;
   }
 
   .contact-details__item {
-    grid-template-columns: 46px 1fr;
+    grid-template-columns: 48px 1fr;
+    gap: 1.1em;
   }
 
   .contact-details__icon {
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .contact-details__icon i {
+    font-size: 1.8em;
   }
 
   .contact-details__label {
-    font-size: 1.6em;
+    font-size: 1.5em;
+    font-weight: 700;
   }
 
   .contact-details__value {
-    font-size: 1.5em;
+    font-size: 1.4em;
+    margin-top: 0.3em;
   }
 
   .about-us__block {
     flex-direction: column;
-    padding: 4em 1em;
+    padding: clamp(4em, 7vw, 6em) 1em;
   }
 
   .about-us__img {
@@ -1668,17 +1854,17 @@ nav{
   }
 
   .about-us__content--points {
-    grid-template-columns: 1fr;
-    gap: 1em;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.3em;
   }
 
   .footer {
-    padding: 4em 0 2em;
+    padding: 4.5em 0 2.3em;
   }
 
   .footer__content {
     grid-template-columns: 1fr 1fr;
-    gap: 2em 1.4em;
+    gap: 2.3em 1.6em;
   }
 
   .footer__brand {
@@ -1693,8 +1879,12 @@ nav{
 
 /* Мобильные устройства (480px и ниже) */
 @media (max-width: 480px) {
+  * {
+    font-size: 10px;
+  }
+
   body {
-    font-size: 9px;
+    overflow-x: hidden;
   }
 
   .wrapper {
@@ -1715,8 +1905,8 @@ nav{
 
   .switch-btn {
     width: 100%;
-    padding: 0.8em 1.2em;
-    font-size: 1.1em;
+    padding: 0.9em 1.3em;
+    font-size: 1.3em;
     border-radius: 10px;
     font-weight: 700;
     letter-spacing: 0.4px;
@@ -1729,14 +1919,14 @@ nav{
 
   .how-it-works__steps {
     flex-direction: column;
-    gap: 1em;
+    gap: 1.2em;
     margin-top: 2em;
     padding: 0 0.5em;
   }
 
   .how-it-works__steps div {
     width: 100%;
-    padding: 1.3em;
+    padding: 1.4em 1.2em;
     border-radius: 12px;
     background: linear-gradient(135deg, rgba(22, 27, 34, 0.7) 0%, rgba(22, 27, 34, 0.4) 100%);
     border: 1px solid rgba(57, 255, 20, 0.12);
@@ -1776,14 +1966,15 @@ nav{
   }
 
   .how-it-works__steps div h3 {
-    font-size: 1.5em;
+    font-size: 1.6em;
     font-weight: 700;
     text-align: center;
     margin-bottom: 0.6em;
+    line-height: 1.3;
   }
 
   .how-it-works__steps div p {
-    font-size: 0.95em;
+    font-size: 1.1em;
     text-align: center;
     line-height: 1.6;
     color: rgba(148, 163, 184, 0.95);
@@ -1795,90 +1986,106 @@ nav{
   }
 
   .logo {
-    font-size: clamp(1.4em, 2vw, 1.8em);
+    font-size: clamp(1.5em, 2.2vw, 1.8em);
   }
 
   .hero {
     min-height: 85vh;
-    padding-top: clamp(5em, 12vw, 6em);
+    padding-top: clamp(5.5em, 12vw, 6.5em);
     background-position: 85% center;
   }
 
   .hero-content h1 {
-    font-size: clamp(1.8em, 5.5vw, 3rem);
+    font-size: clamp(2em, 6vw, 3.5rem);
     max-width: 100%;
-    line-height: 1.1;
+    line-height: 1.2;
   }
 
   .hero-content p {
-    font-size: clamp(0.95em, 2.2vw, 1.1em);
+    font-size: clamp(1.1em, 2.5vw, 1.3em);
     max-width: 100%;
-    line-height: 1.5;
+    line-height: 1.6;
+    margin-top: 1.2em;
   }
 
   .hero-content .cta {
-    margin-top: 1.5em;
-    font-size: clamp(1em, 1.6vw, 1.2em);
-    padding: clamp(0.5em, 1.2vw, 0.8em) clamp(0.9em, 1.8vw, 1.5em);
+    margin-top: 1.8em;
+    font-size: clamp(1.1em, 1.8vw, 1.3em);
+    padding: clamp(0.7em, 1.5vw, 0.9em) clamp(1.2em, 2vw, 1.8em);
   }
 
   .info {
     flex-direction: column;
-    gap: 0.8em;
-    margin-top: 1.5em;
+    gap: 1em;
+    margin-top: 2em;
   }
 
   .info-block {
     width: 100%;
-    padding: clamp(0.8em, 1.5vw, 1.2em);
-    border-radius: 8px;
+    padding: clamp(1em, 2vw, 1.3em);
+    border-radius: 10px;
     flex-direction: column;
+    gap: 0.8em;
   }
 
   .info-block i {
-    font-size: clamp(1.6em, 3.5vw, 2.2em);
-    margin-bottom: 0.5em;
+    font-size: clamp(1.8em, 3.5vw, 2.4em);
+    margin-bottom: 0.3em;
+    margin-right: 0;
   }
 
   .info-block--content h2 {
-    font-size: clamp(1em, 1.8vw, 1.3em);
+    font-size: clamp(1.2em, 2.2vw, 1.5em);
+    text-align: center;
   }
 
   .info-block--content p {
-    font-size: clamp(0.8em, 1.5vw, 1em);
+    font-size: clamp(0.95em, 1.8vw, 1.1em);
+    text-align: center;
+    line-height: 1.5;
   }
 
   .section-block {
     min-height: auto;
-    padding: clamp(1.5em, 2.5vw, 2em) 0.5em;
+    padding: clamp(2em, 3vw, 2.5em) 1em;
   }
 
   .section-block__content {
-    gap: clamp(1em, 2.5vw, 1.5em);
+    gap: clamp(1.3em, 3vw, 1.8em);
   }
 
   .section-block__content--title {
-    font-size: clamp(1.4em, 3.5vw, 2.2em);
+    font-size: clamp(1.6em, 4.5vw, 2.5em);
     max-width: 100%;
+    line-height: 1.25;
   }
 
   .section-block__content--description {
-    font-size: clamp(0.9em, 1.8vw, 1em);
+    font-size: clamp(1.1em, 2.2vw, 1.3em);
     max-width: 100%;
+    line-height: 1.6;
   }
 
   .lable {
-    font-size: clamp(0.9em, 1.4vw, 1.1em);
+    font-size: clamp(1em, 1.8vw, 1.3em);
+    margin-bottom: 0.8em;
   }
 
   .section-block__content-points {
-    margin-top: 1em;
-    margin-bottom: 1.5em;
+    margin-top: 1.3em;
+    margin-bottom: 2em;
+    width: 100%;
   }
 
   .section-block__content-points ul li {
-    font-size: clamp(0.95em, 1.8vw, 1.1em);
-    margin-bottom: 0.8em;
+    font-size: clamp(1.1em, 2.2vw, 1.4em);
+    margin-bottom: 1em;
+    line-height: 1.5;
+  }
+
+  .section-block__content-points ul li i {
+    font-size: clamp(1.4em, 2vw, 1.8em);
+    margin-right: 0.6em;
   }
 
   .img {
@@ -1887,29 +2094,31 @@ nav{
   }
 
   .cta-link {
-    font-size: clamp(0.95em, 1.6vw, 1.1em);
+    font-size: clamp(1.1em, 1.8vw, 1.3em);
     display: block;
-    margin-bottom: 0.5em;
+    margin-bottom: 0.6em;
     margin-right: 0;
   }
 
   #contact {
-    padding: 3.2em 0;
+    padding: 3.5em 0;
   }
 
   .contact-card {
     border-radius: 12px;
-    padding: 1.6em 1em;
+    padding: 2em 1.4em;
   }
 
   .contact-card .section-block__content--title {
-    font-size: clamp(1.9em, 6vw, 2.4em);
+    font-size: clamp(1.8em, 5vw, 2.6em);
+    line-height: 1.25;
   }
 
   .contact-card .section-block__content--description {
-    font-size: 1.5em;
-    line-height: 1.45;
+    font-size: 1.3em;
+    line-height: 1.6;
     max-width: none;
+    margin-top: 1em;
   }
 
   .contact-input,
@@ -1917,10 +2126,11 @@ nav{
   .contact-submit {
     font-size: 1.5em;
     border-radius: 9px;
+    padding: 1em 1.2em;
   }
 
   .contact-submit {
-    padding: 0.75em 0.9em;
+    padding: 1em 1.2em;
   }
 
   .contact-popup {
@@ -1932,59 +2142,79 @@ nav{
   }
 
   .contact-popup p {
-    font-size: 1.4em;
+    font-size: 1.5em;
+    line-height: 1.4;
   }
 
   .contact-details__item {
-    grid-template-columns: 42px 1fr;
+    grid-template-columns: 46px 1fr;
+    gap: 1.2em;
   }
 
   .contact-details__icon {
-    width: 42px;
-    height: 42px;
+    width: 46px;
+    height: 46px;
   }
 
   .contact-details__icon i {
-    font-size: 1.6em;
+    font-size: 1.8em;
   }
 
   .contact-details__label {
-    font-size: 1.5em;
+    font-size: 1.6em;
+    font-weight: 700;
   }
 
   .contact-details__value {
-    font-size: 1.4em;
+    font-size: 1.5em;
+    margin-top: 0.3em;
   }
 
   .footer__content {
     grid-template-columns: 1fr;
-    gap: 1.6em;
+    gap: 2em 1.4em;
   }
 
   .footer__column h2 {
-    font-size: 1.65em;
+    font-size: 1.7em;
+    margin-bottom: 1em;
   }
 
   .footer__column a,
   .footer__column p,
   .footer__brand p {
-    font-size: 1.35em;
+    font-size: 1.4em;
+    line-height: 1.6;
   }
 
   .footer__bottom {
-    margin-top: 2em;
-    padding-top: 1.2em;
+    margin-top: 2.2em;
+    padding-top: 1.4em;
   }
 
   .footer__bottom p {
-    font-size: 1.25em;
+    font-size: 1.3em;
+  }
+
+  .footer__social a {
+    width: 2.6em;
+    height: 2.6em;
   }
 
   .fleet__input{
     width: 100% !important;
+    font-size: 1.5em !important;
+    padding: 0.9em 1em !important;
   }
+
   .fleet__btn{
     width: 100% !important;
+    font-size: 1.4em !important;
+    padding: 0.9em 1em !important;
+  }
+
+  .fleet-email-label {
+    font-size: 1.5em;
   }
 }
 
