@@ -137,11 +137,71 @@ export const updateCampaign = (id, data) =>
 export const getDriversByCarIds = (carIds) =>
   supabase.from("drivers").select("*").in("carid", carIds);
 
+const getFleetDriverById = (driverId) =>
+  supabase.from("drivers").select("id, contractid, carid, email").eq("id", driverId).maybeSingle();
+
+export const getFleetDriverAssignmentState = async (driverId, vehicleId) => {
+  const [driverResponse, vehicleResponse] = await Promise.all([
+    getFleetDriverById(driverId),
+    supabase.from("vehicles").select("id, invite_code, wraped_at, wraped, left_img, right_img").eq("id", vehicleId).maybeSingle(),
+  ]);
+  if (driverResponse.error || vehicleResponse.error) {
+    return { data: null, error: driverResponse.error || vehicleResponse.error };
+  }
+  if (!driverResponse.data || !vehicleResponse.data) {
+    return { data: null, error: { message: "Driver or vehicle not found" } };
+  }
+  const driver = driverResponse.data;
+  if (!driver.carid || String(driver.carid) !== String(vehicleResponse.data.invite_code)) {
+    return { data: null, error: { message: "Driver is not assigned to this vehicle" } };
+  }
+  const contractId = driver.contractid;
+  if (contractId === null || contractId === undefined || contractId === "") {
+    return { data: { driver, vehicle: vehicleResponse.data, contract: null }, error: null };
+  }
+  const { data: campaigns, error } = await getCampaignsByIds([contractId]);
+  return {
+    data: { driver, vehicle: vehicleResponse.data, contract: campaigns?.[0] || null },
+    error,
+  };
+};
+
 export const updateDriverContract = (driverId, contractId) =>
   supabase.from("drivers").update({ contractid: contractId }).eq("id", driverId);
 
 export const insertFleetSignedContract = (data) =>
-  supabase.from("fleet_signed_contracts").insert([data]);
+  supabase.from("fleet_signed_contracts").insert([data]).select("id").single();
+
+export const deleteFleetSignedContract = (id) =>
+  supabase.from("fleet_signed_contracts").delete().eq("id", id);
+
+export const archiveFleetSignedContractWrapDate = async (contractId, driverEmail, wrapedAt, fleetId) => {
+  const { data, error } = await supabase
+    .from("fleet_signed_contracts")
+    .select("id, wraped_at, status")
+    .eq("contract_id", contractId)
+    .ilike("driver_email", driverEmail.replace(/[\\%_]/g, "\\$&"))
+    .order("signed_at", { ascending: false, nullsFirst: false })
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  if (error) return { data, error };
+  if (!data) return insertFleetSignedContract({
+    contract_id: contractId, driver_email: driverEmail, fleet_id: fleetId,
+    signed_at: wrapedAt, status: "completed", wraped_at: wrapedAt,
+  });
+  if (data.wraped_at && data.status === "completed") return { data, error };
+  return supabase.from("fleet_signed_contracts")
+    .update({ wraped_at: data.wraped_at || wrapedAt, status: "completed" }).eq("id", data.id);
+};
+
+const getFleetSignedContractWrapDates = (campaignIds) =>
+  supabase
+    .from("fleet_signed_contracts")
+    .select("contract_id, driver_email, wraped_at")
+    .in("contract_id", campaignIds)
+    .order("signed_at", { ascending: false, nullsFirst: false })
+    .order("created_at", { ascending: false });
 
 export const getDriversByContractIds = (contractIds) =>
   supabase
@@ -167,7 +227,7 @@ export const getActiveFleetSignedContractsByContractIds = (contractIds) =>
     .order("signed_at", { ascending: false, nullsFirst: false })
     .order("created_at", { ascending: false });
 
-export const getCampaignVehicleAssignments = async (campaignIds, signedContracts) => {
+export const getCampaignVehicleAssignments = async (campaignIds, signedContracts, includeArchived = true) => {
   if (!campaignIds?.length) return { data: [], error: null };
 
   let signedRows = signedContracts;
@@ -177,16 +237,31 @@ export const getCampaignVehicleAssignments = async (campaignIds, signedContracts
     signedRows = response.data;
     error = response.error;
   }
-  if (error || !signedRows?.length) return { data: [], error };
+  if (error) return { data: [], error };
 
   const normalizeEmail = (email) => (email || "").trim().toLowerCase();
-  const emails = [...new Set(signedRows.map((row) => normalizeEmail(row.driver_email)).filter(Boolean))];
+  const wrapDateResponse = await getFleetSignedContractWrapDates(campaignIds);
+  const archiveRows = (wrapDateResponse.data || []).filter((row) => row.wraped_at);
+  const rows = [...(signedRows || [])];
+  if (includeArchived) {
+    archiveRows.forEach((row) => {
+      if (!rows.some((signed) => String(signed.contract_id) === String(row.contract_id) &&
+        normalizeEmail(signed.driver_email) === normalizeEmail(row.driver_email))) rows.push(row);
+    });
+  }
+  if (!rows.length) return { data: [], error: wrapDateResponse.error };
+  const emails = [...new Set(rows.map((row) => normalizeEmail(row.driver_email)).filter(Boolean))];
   const [driverResponse, emailVehicleResponse] = await Promise.all([
     getDriversByContractIds(campaignIds),
     getVehiclesBySignedDriverEmails(emails),
   ]);
   const drivers = driverResponse.data || [];
   const vehiclesByEmail = emailVehicleResponse.data || [];
+  const wrapDateMap = new Map();
+  archiveRows.forEach((row) => {
+    const key = `${row.contract_id}:${normalizeEmail(row.driver_email)}`;
+    if (!wrapDateMap.has(key)) wrapDateMap.set(key, row.wraped_at);
+  });
   const inviteCodes = [...new Set(drivers.map((driver) => driver.carid).filter(Boolean))];
   const vehicleResponse = inviteCodes.length
     ? await getVehiclesByInviteCodes(inviteCodes)
@@ -206,20 +281,22 @@ export const getCampaignVehicleAssignments = async (campaignIds, signedContracts
     }
   });
 
-  const assignments = signedRows.map((row) => {
+  const assignments = rows.map((row) => {
     const email = normalizeEmail(row.driver_email);
     const driver = driverMap.get(`${row.contract_id}:${email}`);
-    const vehicle = (driver?.carid ? inviteMap.get(String(driver.carid)) : null) || emailMap.get(email);
+    const matchingDriver = driver?.carid ? inviteMap.get(String(driver.carid)) : null;
+    const archivedWrap = wrapDateMap.get(`${row.contract_id}:${email}`);
+    const vehicle = matchingDriver || emailMap.get(email);
     return {
       campaignId: row.contract_id,
       driverEmail: email,
-      vehicle: vehicle || null,
+      vehicle: archivedWrap ? { ...vehicle, wraped_at: archivedWrap } : vehicle || null,
     };
   });
 
   return {
     data: assignments,
-    error: driverResponse.error || emailVehicleResponse.error || vehicleResponse.error,
+    error: driverResponse.error || emailVehicleResponse.error || vehicleResponse.error || wrapDateResponse.error,
   };
 };
 
@@ -393,6 +470,11 @@ export const getVehicleImagesBySignedDriverEmails = (emails) => {
 
 export const updateVehicle = (vehicleId, data) =>
   supabase.from("vehicles").update(data).eq("id", vehicleId);
+
+export const replaceFleetVehicleDriver = (vehicleId, email, inviteCode) =>
+  supabase.rpc("replace_fleet_vehicle_driver", {
+    p_vehicle_id: String(vehicleId), p_email: email, p_invite_code: inviteCode,
+  });
 
 export const insertVehicle = (data) =>
   supabase.from("vehicles").insert(data);

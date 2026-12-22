@@ -9,7 +9,7 @@ const signed = [
     { contract_id: 20, driver_email: "c@example.com" },
 ];
 
-const setup = ({ drivers = [], emailVehicles = [], inviteVehicles = [], emailError = null } = {}) => {
+const setup = ({ drivers = [], emailVehicles = [], inviteVehicles = [], emailError = null, archived = [] } = {}) => {
     const calls = [];
     supabase.from.mockImplementation((table) => {
         const query = { table };
@@ -22,7 +22,7 @@ const setup = ({ drivers = [], emailVehicles = [], inviteVehicles = [], emailErr
             order: () => chain,
             then: (resolve, reject) => {
                 let data = [];
-                if (table === "fleet_signed_contracts") data = signed;
+                if (table === "fleet_signed_contracts") data = query.columns.includes("wraped_at") ? archived : signed;
                 if (table === "drivers") data = drivers;
                 if (table === "vehicles") data = query.column === "invite_code" ? inviteVehicles : emailVehicles;
                 return Promise.resolve({ data, error: table === "vehicles" && query.filter ? emailError : null }).then(resolve, reject);
@@ -75,4 +75,17 @@ test("still returns slots and invite matches when the email vehicle lookup fails
         { campaignId: 10, driverEmail: "a@example.com", vehicle: null },
     ]);
     expect(result.error).toEqual({ message: "email lookup failed" });
+});
+
+test("archived wrap dates take precedence for the old campaign and do not replace active slots in the popup", async () => {
+    setup({
+        drivers: [{ contractid: 20, email: "b@example.com", carid: "B1" }],
+        inviteVehicles: [{ invite_code: "B1", wraped_at: "2025-05-01" }],
+        archived: [{ contract_id: 10, driver_email: "b@example.com", wraped_at: "2025-02-15" }],
+    });
+    const result = await getCampaignVehicleAssignments([10, 20], [signed[0]]);
+    expect(result.data[0].vehicle.wraped_at).toBe("2025-02-15");
+
+    const popup = await getCampaignVehicleAssignments([10, 20], [], false);
+    expect(popup.data).toEqual([]);
 });

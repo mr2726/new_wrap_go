@@ -17,7 +17,7 @@ function CampaignsVehicleDetailsPopup({ campaign, onClose }) {
         const fetchData = async () => {
             setLoading(true);
             setFilledSlots([]);
-            const { data, error } = await getCampaignVehicleAssignments([campaign.id]);
+            const { data, error } = await getCampaignVehicleAssignments([campaign.id], undefined, false);
             if (error) console.error("Campaign vehicle fetch error:", error.message);
             if (mounted) {
                 setFilledSlots(data || []);

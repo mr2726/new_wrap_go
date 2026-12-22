@@ -1,9 +1,9 @@
 import "../../../App.css";
 import { useState } from "react";
 import { useLanguage } from "../../../context/LanguageContext";
-import { updateVehicle, sendInviteCodeEmail } from "../../../data/service";
+import { replaceFleetVehicleDriver, sendInviteCodeEmail } from "../../../data/service";
 
-function AddDriverForm({ onClose, vehicles }) {
+function AddDriverForm({ onClose, vehicles, selectedVehicleId = "" }) {
     const { data: pageData } = useLanguage();
     const formText = pageData.fleet.addDriverForm;
     const hasVehicles = Array.isArray(vehicles) && vehicles.length > 0;
@@ -19,10 +19,12 @@ function AddDriverForm({ onClose, vehicles }) {
     };
     const [inviteCode, setInviteCode] = useState(() => generateInviteCode());
     const [isCopied, setIsCopied] = useState(false);
-    const [vehicleId, setVehicleId] = useState("");
-    const handleSubmit = (event) => {
-        event.preventDefault();
-    };
+    const [vehicleId, setVehicleId] = useState(String(selectedVehicleId || ""));
+    const [email, setEmail] = useState("");
+    const [error, setError] = useState("");
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const selectedVehicle = vehicles?.find((vehicle) => String(vehicle.id) === vehicleId);
+    const isReplacement = Boolean(selectedVehicle?.signeddriveremail);
 
     const handleRegenerate = () => {
         setInviteCode(generateInviteCode());
@@ -38,41 +40,39 @@ function AddDriverForm({ onClose, vehicles }) {
         }
     };
 
-    const handleSendButton = async () => {
-        if (!hasVehicles) {
-            return;
+    const handleSubmit = async (event) => {
+        event.preventDefault();
+        if (!hasVehicles || !vehicleId || !email.trim() || isSubmitting) return;
+        setIsSubmitting(true);
+        setError("");
+        try {
+            const driverEmail = email.trim().toLowerCase();
+            const { data, error: replacementError } = await replaceFleetVehicleDriver(vehicleId, driverEmail, inviteCode);
+            if (replacementError) {
+                console.error("Failed to update vehicle with invite code:", replacementError);
+                setError(formText.errors?.replace || "Could not save the invitation. Please try again.");
+                return;
+            }
+            const savedCode = data?.invite_code || inviteCode;
+            setInviteCode(savedCode);
+            const { error: emailError } = await sendInviteCodeEmail({ email: driverEmail, inviteCode: savedCode });
+            if (emailError) {
+                console.error("Failed to send invite code email:", emailError);
+                setError(formText.errors?.email || "The invitation was saved, but the email could not be sent. Copy the code or retry.");
+                return;
+            }
+            onClose();
+        } finally {
+            setIsSubmitting(false);
         }
-        else{
-            const driverEmail = document.getElementById("email").value;
-            const { error } = await updateVehicle(vehicleId, {
-                    invite_code: inviteCode,
-                    signeddriveremail: driverEmail,
-                });
-
-                if (error) {
-                    console.error("Failed to update vehicle with invite code:", error);
-                    return;
-                }
-
-                const { error: emailError } = await sendInviteCodeEmail({
-                    email: driverEmail,
-                    inviteCode,
-                });
-
-                if (emailError) {
-                    console.error("Failed to send invite code email:", emailError);
-                }
-
-                onClose();
-        }
-    }
+    };
 
     return (
         <div className="add_form_modal" onClick={onClose}>
             <div className="add_form" onClick={(event) => event.stopPropagation()}>
                 <div className="add_form__header">
-                    <h2 className="add_form_title">{formText.title}</h2>
-                    <p className="add_form__subtitle">{formText.subtitle}</p>
+                    <h2 className="add_form_title">{isReplacement ? formText.replaceTitle : formText.title}</h2>
+                    <p className="add_form__subtitle">{isReplacement ? formText.replaceSubtitle : formText.subtitle}</p>
                 </div>
                 <form className="add_form__grid" onSubmit={handleSubmit}>
                     <p className="add_form__note">{formText.note}</p>
@@ -89,7 +89,7 @@ function AddDriverForm({ onClose, vehicles }) {
 
                     <div className="form_group">
                         <label htmlFor="email">{formText.fields.email}</label>
-                        <input type="email" id="email" name="email" placeholder={formText.fields.emailPlaceholder} required />
+                        <input type="email" id="email" name="email" placeholder={formText.fields.emailPlaceholder} required value={email} onChange={(event) => setEmail(event.target.value)} />
                     </div>
                     <div className="form_group">
                         <label htmlFor="inviteCode">{formText.fields.inviteCode || "Invite Code"}</label>
@@ -105,9 +105,10 @@ function AddDriverForm({ onClose, vehicles }) {
                             </div>
                         </div>
                     </div>
+                    {error && <p className="signup_form__error" role="alert" style={{gridColumn: "1/-1"}}>{error}</p>}
                     <div className="add_form__actions">
                         <button type="button" className="add_form__ghost" onClick={onClose}>{formText.buttons.cancel}</button>
-                        <button type="submit" className="cta" disabled={!hasVehicles} onClick={() => handleSendButton()}>{formText.buttons.submit}</button>
+                        <button type="submit" className="cta" disabled={!hasVehicles || isSubmitting}>{isSubmitting ? formText.buttons.sending : isReplacement ? formText.buttons.replace : formText.buttons.submit}</button>
                     </div>
                 </form>
             </div>

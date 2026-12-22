@@ -27,7 +27,7 @@ test("renders individual dates for each assigned driver and empty slots have no 
     expect(screen.getByText("Mar 20, 2025 — Jun 20, 2025")).toBeInTheDocument();
     expect(screen.getAllByText("— — —")).toHaveLength(2);
     expect(screen.getByText("There is no vehicles")).toBeInTheDocument();
-    expect(getCampaignVehicleAssignments).toHaveBeenCalledWith([1]);
+    expect(getCampaignVehicleAssignments).toHaveBeenCalledWith([1], undefined, false);
 });
 
 test("overview and analytics show the campaign range without using campaign creation dates", () => {

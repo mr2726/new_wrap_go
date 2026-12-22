@@ -1,13 +1,17 @@
 import "../../../App.css";
 import { useLanguage } from "../../../context/LanguageContext";
-import { getVehicleCampaignStartDate } from "../../../data/campaignDates";
+import { getFleetDriverContractState, getVehicleCampaignStartDate } from "../../../data/campaignDates";
 
-function TableTr({ vehicleData, contractData, driverData }) {
+function TableTr({ vehicleData, contractData, driverData, onInvite }) {
     const { data: pageData } = useLanguage();
     const tableText = pageData.fleet.tableRow;
   const vehicle = vehicleData || {};
   const contract = contractData || {};
   const driver = driverData || {};
+  const { completed } = getFleetDriverContractState(driver, contract, vehicle);
+  const inviteSent = Boolean(driver.name || vehicle.signeddriveremail);
+  const photoChecked = Boolean(!completed && inviteSent && vehicle.left_img && vehicle.right_img);
+  const wrapped = Boolean(photoChecked && vehicle.wraped);
 
     const formatStartDate = (vehicle) => {
         const startDate = getVehicleCampaignStartDate(vehicle);
@@ -40,22 +44,22 @@ function TableTr({ vehicleData, contractData, driverData }) {
         </td>
         <td>
             <div>
-                <div className={driver.name ? "step--done" : "step--pending"}>
+                <div className={inviteSent ? "step--done" : "step--pending"}>
                     <div></div>
                     <p className="table_sub_title">{tableText.statusSteps.inviteSent}</p>
                     <p className='table_description'></p>
                 </div>
-                <div className={(vehicle.left_img && vehicle.right_img && driver.name) ? "step--done" : "step--pending"}>
+                <div className={photoChecked ? "step--done" : "step--pending"}>
                     <div></div>
                     <p className="table_sub_title">{tableText.statusSteps.photoCheck}</p>
                     <p className='table_description'></p>
                 </div>
-                <div className={(vehicle.left_img && vehicle.right_img && driver.name && vehicle.wraped) ? "step--done" : "step--pending"}>
+                <div className={wrapped ? "step--done" : "step--pending"}>
                     <div></div>
                     <p className="table_sub_title">{tableText.statusSteps.wrapping}</p>
                     <p className='table_description'></p>
                 </div>
-                <div className={(vehicle.left_img && vehicle.right_img && driver.name && vehicle.wraped) ? "step--done" : "step--pending"}>
+                <div className={wrapped ? "step--done" : "step--pending"}>
                     <div></div>
                     <p className="table_sub_title">{tableText.statusSteps.active}</p>
                     <p className='table_description'></p>
@@ -67,7 +71,10 @@ function TableTr({ vehicleData, contractData, driverData }) {
                 <img src="https://placehold.co/50x50.png" alt="Driver" className='table_img' />
                 <div>
                     <p className='table_title'>{driver.name || tableText.notAssigned}</p>
-                    <p className='table_description'>{driver.phone || "-"}</p>
+                    <p className='table_description'>{driver.phone || (!driver.name && vehicle.signeddriveremail) || "-"}</p>
+                    {onInvite && <button type="button" className="add_form__ghost fleet-driver-replace" onClick={onInvite}>
+                        {driver.name || vehicle.signeddriveremail ? tableText.replaceDriver : tableText.inviteDriver}
+                    </button>}
                 </div>
             </div>
         </td>

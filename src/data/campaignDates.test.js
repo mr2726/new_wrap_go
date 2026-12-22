@@ -2,6 +2,7 @@ import {
     getCampaignDateRange,
     getCampaignDaysRemaining,
     getCampaignProgressPercent,
+    getFleetDriverContractState,
     getOriginalCampaignStartDate,
     getVehicleCampaignDates,
 } from "./campaignDates";
@@ -63,4 +64,19 @@ test("planned dates remain separate from actual campaign dates", () => {
     expect(getOriginalCampaignStartDate({ created_at: "2025-01-01" })).toEqual(date(2025, 1, 8));
     expect(getOriginalCampaignStartDate({ original_start_at: "2025-02-01" })).toEqual(date(2025, 2, 1));
     expect(getCampaignDateRange({ original_start_at: "2025-02-01", duration: "3m" })).toEqual({ start: null, end: null });
+});
+
+test("fleet locks a contract without a known start or duration and unlocks only when the driver finishes", () => {
+    const driver = { contractid: 10 };
+    const contract = { id: 10, duration: "3m", status: "completed" };
+    const vehicle = { wraped_at: "2025-02-15" };
+    expect(getFleetDriverContractState(driver, contract, {}, date(2025, 6, 1))).toEqual({
+        hasContract: true, completed: false, canChange: false,
+    });
+    expect(getFleetDriverContractState(driver, {}, vehicle, date(2025, 6, 1)).canChange).toBe(false);
+    expect(getFleetDriverContractState(driver, contract, vehicle, date(2025, 5, 14)).canChange).toBe(false);
+    expect(getFleetDriverContractState(driver, contract, vehicle, date(2025, 5, 15))).toEqual({
+        hasContract: true, completed: true, canChange: true,
+    });
+    expect(getFleetDriverContractState({ contractid: null }, contract, vehicle).canChange).toBe(true);
 });

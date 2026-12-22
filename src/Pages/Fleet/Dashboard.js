@@ -11,6 +11,7 @@ import {
   getUser,
   getDriversByCarIds,
   getAllCampaignsByIds,
+  getCampaignsByIds,
   getFleetBalance,
   getVehiclesByFleet,
   getEarnings,
@@ -22,14 +23,32 @@ function Dashboard({ setFleetPage }) {
     const dashboardText = pageData.fleet.dashboard;
     const [addVehicleModal, setAddVehicleModal] = useState(false);
     const [addDriverModal, setAddDriverModal] = useState(false);
+    const [inviteVehicleId, setInviteVehicleId] = useState("");
     const [signContractPopup, setSignContractPopup] = useState(false);
 
     // const [fleetData, setFleetData] = useState([]);
     const [vehicles, setVehicles] = useState([]);
     const [drivers, setDrivers] = useState([]);
     const [contracts, setContracts] = useState([]);
+    const [assignedContracts, setAssignedContracts] = useState([]);
     const [earnTransactions, setEarnTransactions] = useState([]);
     const [loading, setLoading] = useState(true);
+    const [, setContractDay] = useState(() => new Date().toDateString());
+
+    useEffect(() => {
+        let timer;
+        const schedule = () => {
+            const now = new Date();
+            const next = new Date(now);
+            next.setHours(24, 0, 0, 0);
+            timer = setTimeout(() => {
+                setContractDay(next.toDateString());
+                schedule();
+            }, next.getTime() - now.getTime() + 100);
+        };
+        schedule();
+        return () => clearTimeout(timer);
+    }, []);
 
     const fetchDrivers = useCallback(async (inviteCodes) => {
         if (!inviteCodes || inviteCodes.length === 0) return;
@@ -38,9 +57,26 @@ function Dashboard({ setFleetPage }) {
         if (error) {
             console.error("Error fetching drivers:", error);
         } else {
-            setDrivers(data);
+            setDrivers(data || []);
         }
     }, []);
+
+    useEffect(() => {
+        let mounted = true;
+        const assignedIds = [...new Set([
+            ...drivers.map((driver) => driver.contractid),
+            ...vehicles.map((vehicle) => vehicle.driver_contract_id),
+        ].filter((id) => id !== null && id !== undefined && id !== ""))];
+        if (!assignedIds.length) {
+            setAssignedContracts([]);
+            return () => { mounted = false; };
+        }
+        getCampaignsByIds(assignedIds).then(({ data, error }) => {
+            if (error) console.error("Error fetching assigned contracts:", error);
+            else if (mounted) setAssignedContracts(data || []);
+        });
+        return () => { mounted = false; };
+    }, [drivers, vehicles]);
 
     const fetchContracts = useCallback(async (contractCode) => {
         if (!contractCode || contractCode.length === 0) return;
@@ -148,12 +184,12 @@ function Dashboard({ setFleetPage }) {
 
                 <div className='fleet__controls'>
                     <button className='cta add_vehicle' style={{marginRight: '1em'}} onClick={() => setAddVehicleModal(true)}>{dashboardText.actions.addVehicle}</button>
-                    <button className='cta add_driver' style={{marginRight: '1em'}} onClick={() => setAddDriverModal(true)}>{dashboardText.actions.inviteDriver}</button>
+                    <button className='cta add_driver' style={{marginRight: '1em'}} onClick={() => { setInviteVehicleId(""); setAddDriverModal(true); }}>{dashboardText.actions.inviteDriver}</button>
                     <button className='cta sign_contract' style={{marginRight: '1em'}} onClick={() => setSignContractPopup(true)}>{dashboardText.actions.signContract}</button>
                 </div>
 
                 {addDriverModal && (
-                    <AddDriverForm onClose={() => { setAddDriverModal(false); fetchVehicles(); }} vehicles={vehicles}/>
+                    <AddDriverForm onClose={() => { setAddDriverModal(false); setInviteVehicleId(""); fetchVehicles(); }} vehicles={vehicles} selectedVehicleId={inviteVehicleId}/>
                 )}
                 {addVehicleModal && (
                     <AddForm onClose={() => { setAddVehicleModal(false); fetchVehicles(); }} />
@@ -164,6 +200,7 @@ function Dashboard({ setFleetPage }) {
                         drivers={drivers}
                         vehicles={vehicles}
                         contracts={contracts}
+                        assignedContracts={assignedContracts}
                         onAssigned={fetchVehicles}
                     />
                 )}
@@ -184,9 +221,11 @@ function Dashboard({ setFleetPage }) {
                                         key={vehicle.id}
                                         vehicleData={vehicle}
                                         driverData={drivers.find((driver) => String(driver.carid) === String(vehicle.invite_code))}
-                                        contractData={contracts.find((contract) => {
+                                        onInvite={() => { setInviteVehicleId(String(vehicle.id)); setAddDriverModal(true); }}
+                                        contractData={[...assignedContracts, ...contracts].find((contract) => {
                                             const matchedDriver = drivers.find((driver) => String(driver.carid) === String(vehicle.invite_code));
-                                            return matchedDriver && String(contract.id) === String(matchedDriver.contractid);
+                                            const contractId = matchedDriver?.contractid ?? vehicle.driver_contract_id;
+                                            return contractId !== null && contractId !== undefined && String(contract.id) === String(contractId);
                                         })}
                                     />
                                 ))

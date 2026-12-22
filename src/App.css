@@ -5411,6 +5411,22 @@ select option{
   border-bottom: none;
 }
 
+.custom-select__option--disabled {
+  color: var(--sign-secondary-color);
+  cursor: not-allowed;
+}
+
+.custom-select__option--disabled:hover {
+  background-color: transparent;
+}
+
+.fleet-driver-replace {
+  margin-top: 0.4em;
+  padding: 0.2em 0.5em !important;
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
 .custom-select__option .vehicle,
 .custom-select__option .contract__card {
   display: flex;

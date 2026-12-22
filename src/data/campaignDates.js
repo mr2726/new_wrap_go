@@ -70,6 +70,15 @@ export const getVehicleCampaignDates = (campaign, vehicle) => {
   return { start, end: start ? addDuration(start, campaign?.duration) : null };
 };
 
+export const getFleetDriverContractState = (driver, contract, vehicle, now = new Date()) => {
+  const hasContract = driver?.contractid !== null && driver?.contractid !== undefined && driver?.contractid !== "";
+  if (!hasContract) return { hasContract: false, completed: false, canChange: true };
+
+  const { end } = getVehicleCampaignDates(contract, vehicle);
+  const completed = Boolean(end && now >= end);
+  return { hasContract, completed, canChange: completed };
+};
+
 export const getCampaignDateRange = (campaign) => {
   const dates = (campaign?.vehicles || [])
     .map((vehicle) => getVehicleCampaignDates(campaign, vehicle))

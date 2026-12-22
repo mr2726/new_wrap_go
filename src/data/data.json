@@ -369,6 +369,8 @@
             "title" : "Add New Driver",
             "subtitle" : "Fill driver details to register them in your fleet.",
             "note" : "Please share the generated invite code with your driver after submission.",
+            "replaceTitle" : "Replace Driver",
+            "replaceSubtitle" : "Send a new invite for this vehicle. The current contract and wrap date will stay with the vehicle.",
             "fields" : {
                 "vehicle" : "Vehicle",
                 "vehiclePlaceholder" : "Select Vehicle",
@@ -380,9 +382,15 @@
             "buttons" : {
                 "cancel" : "Cancel",
                 "submit" : "Add Driver",
+                "replace" : "Replace Driver",
+                "sending" : "Sending...",
                 "regenerate" : "Regenerate",
                 "copy" : "Copy",
                 "copied" : "Copied"
+            },
+            "errors" : {
+                "replace" : "Could not save the invitation. Please try again.",
+                "email" : "The invitation was saved, but the email could not be sent. Copy the code or retry."
             }
         },
         "dashboard" : {
@@ -712,16 +720,22 @@
             "driverFallback" : "Driver",
             "vehicleFallback" : "Vehicle",
             "contractFallback" : "Contract",
+            "contractInProgress" : "Contract in progress",
             "alerts" : {
                 "assignFailed" : "Failed to assign contract. Please try again.",
                 "assigned" : "Contract assigned successfully!",
-                "noDriverAssigned" : "This vehicle has no confirmed driver yet."
+                "noDriverAssigned" : "This vehicle has no confirmed driver yet.",
+                "contractInProgress" : "The driver cannot change contracts until the current contract has fully ended.",
+                "sameContract" : "Select a different contract.",
+                "resetFailed" : "The vehicle status could not be reset. The contract was not changed. Please try again."
             }
         },
         "tableRow" : {
             "noContract" : "No Contract",
             "oneSide" : "One Side",
             "fullWrap" : "Full Wrap",
+            "inviteDriver" : "Invite driver",
+            "replaceDriver" : "Replace driver",
             "statusSteps" : {
                 "inviteSent" : "Invite sent",
                 "photoCheck" : "Photo check",

@@ -47,8 +47,10 @@ function CustomSelect({ label, options, value, onChange, isVehicle }) {
                     {options.map((option) => (
                         <div
                             key={option.value}
-                            className={`custom-select__option ${value === option.value ? 'active' : ''}`}
+                            className={`custom-select__option ${value === option.value ? 'active' : ''}${option.disabled ? ' custom-select__option--disabled' : ''}`}
+                            aria-disabled={option.disabled || undefined}
                             onClick={() => {
+                                if (option.disabled) return;
                                 onChange(option.value);
                                 setIsOpen(false);
                             }}
