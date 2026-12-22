@@ -12,6 +12,7 @@ import {
   getProfile,
   getInvoicesByOwner,
   getCampaignsByIds,
+  getCampaignVehicleAssignments,
   updateProfile,
   updateInvoice,
   updateCampaign,
@@ -23,7 +24,7 @@ import { FaCheckCircle } from "react-icons/fa";
 import { SiVisa } from "react-icons/si";
 import { FaRegCheckCircle } from "react-icons/fa";
 import { useLanguage } from "../../context/LanguageContext";
-import { getCampaignEndDate, getEffectiveCampaignStartDate } from "../../data/campaignDates";
+import { getCampaignDateRange } from "../../data/campaignDates";
 
 function Billing({setPage}) {
     const { data: pageData } = useLanguage();
@@ -79,6 +80,7 @@ function Billing({setPage}) {
 
                 const campaignIds = [...new Set((invoiceRows || []).map((row) => row.campaign_id).filter(Boolean))];
                 let campaignMap = {};
+                let assignments = [];
 
                 if (campaignIds.length > 0) {
                     const { data: campaignRows, error: campaignError } = await getCampaignsByIds(campaignIds);
@@ -91,17 +93,19 @@ function Billing({setPage}) {
                             return acc;
                         }, {});
                     }
+                    const { data: vehicleAssignments, error: assignmentsError } = await getCampaignVehicleAssignments(campaignIds);
+                    if (assignmentsError) console.error("Campaign vehicle fetch error:", assignmentsError.message);
+                    assignments = vehicleAssignments || [];
                 }
 
                 const normalizedInvoices = (invoiceRows || []).map((row) => ({
                     ...row,
                     campaignName: campaignMap[row.campaign_id]?.name || "-",
                     campaignStatus: campaignMap[row.campaign_id]?.status || "-",
-                    campaignCreatedAt: campaignMap[row.campaign_id]?.created_at || null,
                     campaignDuration: campaignMap[row.campaign_id]?.duration || null,
-                    campaignOriginalStartAt: campaignMap[row.campaign_id]?.original_start_at || null,
-                    campaignEffectiveStartAt: campaignMap[row.campaign_id]?.effective_start_at || null,
-                    campaignActualWrapAt: campaignMap[row.campaign_id]?.actual_wrap_at || null,
+                    campaignVehicles: assignments
+                        .filter((assignment) => String(assignment.campaignId) === String(row.campaign_id))
+                        .map((assignment) => assignment.vehicle),
                 }));
 
                 setInvoices(normalizedInvoices);
@@ -166,18 +170,11 @@ function Billing({setPage}) {
     };
 
     const getInvoiceDescription = (invoice) => {
-        const campaignCreatedAt = invoice?.campaignCreatedAt;
-        if (!campaignCreatedAt) return "-";
-
         const campaign = {
-            created_at: campaignCreatedAt,
             duration: invoice?.campaignDuration,
-            original_start_at: invoice?.campaignOriginalStartAt,
-            effective_start_at: invoice?.campaignEffectiveStartAt,
-            actual_wrap_at: invoice?.campaignActualWrapAt,
+            vehicles: invoice?.campaignVehicles,
         };
-        const startDate = getEffectiveCampaignStartDate(campaign);
-        const endDate = getCampaignEndDate(campaign);
+        const { start: startDate, end: endDate } = getCampaignDateRange(campaign);
         if (!startDate || !endDate) return "-";
 
         const fromDate = startDate.toLocaleDateString("en-US", {

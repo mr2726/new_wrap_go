@@ -1,88 +1,38 @@
 import { useEffect, useState } from "react";
-import {
-    getActiveFleetSignedContractsByContractIds,
-    getDriverCarIdsByContractId,
-    getVehiclesByInviteCodes,
-} from "../data/service";
+import { getCampaignVehicleAssignments } from "../data/service";
 import "../App.css";
-import { getCampaignEndDate, getEffectiveCampaignStartDate } from "../data/campaignDates";
+import { getVehicleCampaignDates } from "../data/campaignDates";
 
 const formatDate = (date) =>
-    new Date(date).toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
-
-const getCampaignDates = (campaign) => {
-    if (!campaign?.created_at) return { start: "—", end: "—" };
-    return {
-        start: formatDate(getEffectiveCampaignStartDate(campaign)),
-        end: formatDate(getCampaignEndDate(campaign)),
-    };
-};
+    date ? date.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" }) : "—";
 
 function CampaignsVehicleDetailsPopup({ campaign, onClose }) {
     const [filledSlots, setFilledSlots] = useState([]);
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        let mounted = true;
         if (!campaign?.id) return;
 
         const fetchData = async () => {
             setLoading(true);
-
-            const { data: signedContracts, error: signedContractsError } =
-                await getActiveFleetSignedContractsByContractIds([campaign.id]);
-
-            if (signedContractsError || !signedContracts?.length) {
-                setFilledSlots([]);
+            setFilledSlots([]);
+            const { data, error } = await getCampaignVehicleAssignments([campaign.id]);
+            if (error) console.error("Campaign vehicle fetch error:", error.message);
+            if (mounted) {
+                setFilledSlots(data || []);
                 setLoading(false);
-                return;
             }
-
-            // Step 1: get drivers assigned to this campaign (optional for vehicle details)
-            const { data: drivers, error: driversError } = await getDriverCarIdsByContractId(campaign.id);
-
-            if (driversError || !drivers?.length) {
-                setFilledSlots(
-                    (signedContracts || []).map((item) => ({
-                        driverEmail: (item?.driver_email || "").trim().toLowerCase(),
-                        vehicle: null,
-                    }))
-                );
-                setLoading(false);
-                return;
-            }
-
-            // Step 2: get vehicle info by invite_code = driver.carid
-            const carIds = drivers.map((d) => d.carid).filter(Boolean);
-
-            const { data: vehicles } = await getVehiclesByInviteCodes(carIds);
-
-            // Step 3: map invite_code → vehicle
-            const vehicleMap = {};
-            (vehicles || []).forEach((v) => {
-                vehicleMap[v.invite_code] = v;
-            });
-
-            const resolvedVehicles = drivers.map((d) => vehicleMap[d.carid] || null);
-
-            // Step 4: each active signed slot is filled, vehicle details are best-effort
-            setFilledSlots(
-                (signedContracts || []).map((item, index) => ({
-                    driverEmail: (item?.driver_email || "").trim().toLowerCase(),
-                    vehicle: resolvedVehicles[index] || null,
-                }))
-            );
-            setLoading(false);
         };
 
         fetchData();
+        return () => { mounted = false; };
     }, [campaign?.id]);
 
     const total = campaign?.economValue || 0;
     const budgetPerVehicle = total > 0
         ? Math.round((parseFloat(campaign?.budget) || 0) / total)
         : 0;
-    const { start, end } = getCampaignDates(campaign);
-
     // filled driver slots + empty slots to reach economValue total
     const allSlots = [
         ...filledSlots,
@@ -156,6 +106,7 @@ function CampaignsVehicleDetailsPopup({ campaign, onClose }) {
                                     ? `Driver: ${slot.driverEmail}`
                                     : null;
                             const status = hasActiveDriver ? "live" : "in process";
+                            const { start, end } = getVehicleCampaignDates(campaign, slot?.vehicle);
 
                             return (
                                 <div
@@ -168,7 +119,7 @@ function CampaignsVehicleDetailsPopup({ campaign, onClose }) {
                                         )}
                                     </span>
                                     <span className="vdp-table__city">{campaign?.city || "—"}</span>
-                                    <span className="vdp-table__dates">{start} — {end}</span>
+                                    <span className="vdp-table__dates">{formatDate(start)} — {formatDate(end)}</span>
                                     <span className="vdp-table__budget">
                                         {budgetPerVehicle.toLocaleString("en-US")}
                                         <span className="vdp-table__currency"> AMD</span>

@@ -140,7 +140,7 @@ function CampaignBuilder({data}) {
                 ownerid : userId,
                 name: productName,
                 description: productDescription,
-                duration: route,
+                duration: typeof route === "number" ? `${route}m` : route,
                 reclamtype: adPlacement,
                 economValue,
                 standartValue,

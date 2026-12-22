@@ -11,7 +11,7 @@ function CampaignTable ({data, pageData, state, onRowClick, selectedId, setPage,
     }
     const formatDate = (dateStr) => {
         const options = { year: 'numeric', month: 'short', day: 'numeric' };
-        return new Date(dateStr).toLocaleDateString('en-US', options);
+        return dateStr ? dateStr.toLocaleDateString('en-US', options) : "—";
     }
     return (
         <div className="campaigns" style={state ? {width: "100%"} : {}}>

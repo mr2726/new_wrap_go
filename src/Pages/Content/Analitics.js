@@ -1,6 +1,6 @@
 import "../../App.css";
 import { useEffect, useState } from "react";
-import { getUser, getCampaignsByOwner, getAnalitics } from "../../data/service";
+import { getUser, getCampaignsByOwner, getAnalitics, getCampaignVehicleAssignments } from "../../data/service";
 import { useLanguage } from "../../context/LanguageContext";
 import Loader from "../../Components/Loader";
 /* Pages */
@@ -41,7 +41,15 @@ function Analitics({ tableData }) {
                 return;
             }
 
-            setCampaignData(campaigns || []);
+            const campaignIds = (campaigns || []).map((campaign) => campaign.id);
+            const { data: assignments, error: assignmentsError } = await getCampaignVehicleAssignments(campaignIds);
+            if (assignmentsError) console.error("Campaign vehicle fetch error:", assignmentsError.message);
+            setCampaignData((campaigns || []).map((campaign) => ({
+                ...campaign,
+                vehicles: (assignments || [])
+                    .filter((assignment) => String(assignment.campaignId) === String(campaign.id))
+                    .map((assignment) => assignment.vehicle),
+            })));
         } finally {
             setLoading(false);
         }

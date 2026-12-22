@@ -1,6 +1,6 @@
 import "../../../App.css";
 import { useLanguage } from "../../../context/LanguageContext";
-import { getEffectiveCampaignStartDate } from "../../../data/campaignDates";
+import { getVehicleCampaignStartDate } from "../../../data/campaignDates";
 
 function TableTr({ vehicleData, contractData, driverData }) {
     const { data: pageData } = useLanguage();
@@ -9,8 +9,8 @@ function TableTr({ vehicleData, contractData, driverData }) {
   const contract = contractData || {};
   const driver = driverData || {};
 
-    const formatStartDate = (campaign) => {
-        const startDate = getEffectiveCampaignStartDate(campaign);
+    const formatStartDate = (vehicle) => {
+        const startDate = getVehicleCampaignStartDate(vehicle);
         if (!startDate) return "-";
 
         return startDate.toLocaleDateString("en-US", {
@@ -72,7 +72,7 @@ function TableTr({ vehicleData, contractData, driverData }) {
             </div>
         </td>
         
-        <td><p className='table_title'>{formatStartDate(contract)}</p></td>
+        <td><p className='table_title'>{contract.id ? formatStartDate(vehicle) : "-"}</p></td>
         <td><p className='table_title'>{driver.kmtoday || 0}</p></td>
         <td><p className='table_title'>{driver.zonehourse || 0}</p></td>
     </tr>

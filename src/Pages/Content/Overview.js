@@ -1,6 +1,7 @@
 import "../../App.css";
 import {
     getActiveFleetSignedContractsByContractIds,
+    getCampaignVehicleAssignments,
   getUser,
   getCampaignsByOwner,
   getDriverDistancesByContractIds,
@@ -96,6 +97,10 @@ function Overview ({data, setPage}) {
                 return;
             }
 
+            const { data: assignments, error: assignmentsError } =
+                await getCampaignVehicleAssignments(campaignIds, activeSignedRows);
+            if (assignmentsError) console.error("Campaign vehicle fetch error:", assignmentsError.message);
+
             const driverCountByCampaign = (activeSignedRows || []).reduce((acc, row) => {
                 const campaignId = row.contract_id;
                 if (!campaignId) return acc;
@@ -106,6 +111,9 @@ function Overview ({data, setPage}) {
             const campaignsWithDriverCount = (campaigns || []).map((campaign) => ({
                 ...campaign,
                 driverCount: driverCountByCampaign[campaign.id] || 0,
+                vehicles: (assignments || [])
+                    .filter((assignment) => String(assignment.campaignId) === String(campaign.id))
+                    .map((assignment) => assignment.vehicle),
             }));
 
             const countUpdates = campaignsWithDriverCount

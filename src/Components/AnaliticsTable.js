@@ -1,5 +1,6 @@
 import "../App.css";
 import { useLanguage } from "../context/LanguageContext";
+import { getCampaignEndDate, getEffectiveCampaignStartDate } from "../data/campaignDates";
 
 function AnatiticTable ({data, pageData, state, page, setChoosedCampaign}) {
     const { data: appData } = useLanguage();
@@ -8,20 +9,8 @@ function AnatiticTable ({data, pageData, state, page, setChoosedCampaign}) {
     if (!Array.isArray(data)) {
         return <div>{pageData?.emptyState || fallbackText.noDataAvailable}</div>;
     }
-    const formatDate = (isoString) => {
-        const date = new Date(isoString);
-
-        const day = String(date.getDate()).padStart(2, "0");
-        const month = String(date.getMonth() + 1).padStart(2, "0");
-        const year = date.getFullYear();
-
-        return `${day}/${month}/${year}`;
-    };
-
-    const addMonths = (isoString, monthsToAdd) => {
-        const date = new Date(isoString);
-
-        date.setMonth(date.getMonth() + monthsToAdd);
+    const formatDate = (date) => {
+        if (!date) return "—";
 
         const day = String(date.getDate()).padStart(2, "0");
         const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -40,7 +29,7 @@ function AnatiticTable ({data, pageData, state, page, setChoosedCampaign}) {
 
                     <td>{item.city}</td>
                     <td>
-                        {formatDate(item.created_at)} - {addMonths(item.created_at, parseInt(item.duration))}
+                        {formatDate(getEffectiveCampaignStartDate(item))} - {formatDate(getCampaignEndDate(item))}
                     </td>
                     <td>{formatNumber(Math.round(item.budget))} <span className="article"> {pageData?.currency || fallbackText.currency}</span></td>
                     <td>{item.driverCount}</td>

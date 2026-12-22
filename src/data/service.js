@@ -118,7 +118,7 @@ export const getCampaignNamesByOwner = (ownerId) =>
 export const getCampaignsByIds = (ids) =>
   supabase
     .from("campaigns")
-    .select("id, name, status, created_at, duration, original_start_at, effective_start_at, actual_wrap_at")
+    .select("id, name, status, created_at, duration, original_start_at")
     .in("id", ids);
 
 export const getAllCampaigns = () => supabase.from("campaigns").select("*");
@@ -136,9 +136,6 @@ export const updateCampaign = (id, data) =>
 
 export const getDriversByCarIds = (carIds) =>
   supabase.from("drivers").select("*").in("carid", carIds);
-
-export const getDriverCarIdsByContractId = (contractId) =>
-  supabase.from("drivers").select("carid").eq("contractid", contractId);
 
 export const updateDriverContract = (driverId, contractId) =>
   supabase.from("drivers").update({ contractid: contractId }).eq("id", driverId);
@@ -169,6 +166,62 @@ export const getActiveFleetSignedContractsByContractIds = (contractIds) =>
     .eq("status", "active")
     .order("signed_at", { ascending: false, nullsFirst: false })
     .order("created_at", { ascending: false });
+
+export const getCampaignVehicleAssignments = async (campaignIds, signedContracts) => {
+  if (!campaignIds?.length) return { data: [], error: null };
+
+  let signedRows = signedContracts;
+  let error = null;
+  if (!signedRows) {
+    const response = await getActiveFleetSignedContractsByContractIds(campaignIds);
+    signedRows = response.data;
+    error = response.error;
+  }
+  if (error || !signedRows?.length) return { data: [], error };
+
+  const normalizeEmail = (email) => (email || "").trim().toLowerCase();
+  const emails = [...new Set(signedRows.map((row) => normalizeEmail(row.driver_email)).filter(Boolean))];
+  const [driverResponse, emailVehicleResponse] = await Promise.all([
+    getDriversByContractIds(campaignIds),
+    getVehiclesBySignedDriverEmails(emails),
+  ]);
+  const drivers = driverResponse.data || [];
+  const vehiclesByEmail = emailVehicleResponse.data || [];
+  const inviteCodes = [...new Set(drivers.map((driver) => driver.carid).filter(Boolean))];
+  const vehicleResponse = inviteCodes.length
+    ? await getVehiclesByInviteCodes(inviteCodes)
+    : { data: [], error: null };
+
+  const emailMap = new Map();
+  vehiclesByEmail.forEach((vehicle) => {
+    const email = normalizeEmail(vehicle.signeddriveremail);
+    if (email && !emailMap.has(email)) emailMap.set(email, vehicle);
+  });
+  const inviteMap = new Map((vehicleResponse.data || []).map((vehicle) => [String(vehicle.invite_code), vehicle]));
+  const driverMap = new Map();
+  drivers.forEach((driver) => {
+    const email = normalizeEmail(driver.email);
+    if (email && driver.contractid != null) {
+      driverMap.set(`${driver.contractid}:${email}`, driver);
+    }
+  });
+
+  const assignments = signedRows.map((row) => {
+    const email = normalizeEmail(row.driver_email);
+    const driver = driverMap.get(`${row.contract_id}:${email}`);
+    const vehicle = (driver?.carid ? inviteMap.get(String(driver.carid)) : null) || emailMap.get(email);
+    return {
+      campaignId: row.contract_id,
+      driverEmail: email,
+      vehicle: vehicle || null,
+    };
+  });
+
+  return {
+    data: assignments,
+    error: driverResponse.error || emailVehicleResponse.error || vehicleResponse.error,
+  };
+};
 
 export const getLatestDriverLocationsByEmails = async (driverEmails) => {
   const trimmedEmails = (driverEmails || [])
@@ -308,7 +361,20 @@ export const getVehiclesByFleet = (fleetOwnerId) =>
   supabase.from("vehicles").select("*").eq("fleetownerid", fleetOwnerId);
 
 export const getVehiclesByInviteCodes = (inviteCodes) =>
-  supabase.from("vehicles").select("invite_code, year, mark, model").in("invite_code", inviteCodes);
+  supabase.from("vehicles").select("invite_code, signeddriveremail, year, mark, model, wraped_at").in("invite_code", inviteCodes);
+
+export const getVehiclesBySignedDriverEmails = (emails) => {
+  const normalizedEmails = [...new Set((emails || []).map((email) => (email || "").trim().toLowerCase()).filter(Boolean))];
+  if (!normalizedEmails.length) return Promise.resolve({ data: [], error: null });
+  const filters = normalizedEmails.map((email) => {
+    const escaped = email.replace(/[\\%_"]/g, (character) => `\\${character}`);
+    return `signeddriveremail.ilike."${escaped}"`;
+  });
+  return supabase
+    .from("vehicles")
+    .select("invite_code, signeddriveremail, year, mark, model, wraped_at")
+    .or(filters.join(","));
+};
 
 export const getVehicleImagesBySignedDriverEmails = (emails) => {
   const normalizedEmails = (emails || [])

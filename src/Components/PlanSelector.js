@@ -15,10 +15,10 @@ export default function PlanSelector({setRoute, route, setCustomSelected}) {
             <button
               key={item.id}
               onClick={() => {
-                  setRoute(item.id);
+                  setRoute(item.id === "custom" ? 1 : item.id);
                   setCustomSelected(item.id === "custom");
               }}
-              className={`card ${route === item.id ? "active" : ""}`}
+              className={`card ${route === item.id || (item.id === "custom" && typeof route === "number") ? "active" : ""}`}
               >
               {item.label}
             </button>
