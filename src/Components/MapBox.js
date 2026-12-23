@@ -13,6 +13,7 @@ import {
   subscribeToDriversAndCampaigns,
   removeRealtimeChannel,
 } from "../data/service";
+import { buildMapDrivers, normalizeDriverEmail } from "../data/driverLocations";
 import { useLanguage } from "../context/LanguageContext";
 
 const MAPBOX_ACCESS_TOKEN = (process.env.REACT_APP_MAPBOX_ACCESS_TOKEN || "").trim();
@@ -333,27 +334,11 @@ export default function Map() {
           }
         }
 
-        const signedEmailsByContract = signedContractRows.reduce((acc, row) => {
-          const contractId = String(row?.contract_id || "");
-          const email = (row?.driver_email || "").trim().toLowerCase();
-          if (!contractId || !email) return acc;
-
-          if (!acc[contractId]) {
-            acc[contractId] = [];
-          }
-
-          if (!acc[contractId].includes(email)) {
-            acc[contractId].push(email);
-          }
-
-          return acc;
-        }, {});
-
         const driverEmails = [
           ...new Set(
             [
-              ...driverRows.map((driver) => (driver?.email || "").trim().toLowerCase()),
-              ...signedContractRows.map((row) => (row?.driver_email || "").trim().toLowerCase()),
+              ...driverRows.map((driver) => normalizeDriverEmail(driver?.email)),
+              ...signedContractRows.map((row) => normalizeDriverEmail(row?.driver_email)),
             ].filter(Boolean)
           ),
         ];
@@ -370,14 +355,10 @@ export default function Map() {
             locationRows = data || [];
           }
         }
-        // No fallback to getLatestDriverLocations(): without signed drivers we must show none, not everyone.
-
-        // console.log("driver_location_updates:", locationRows);
-
         const locationEmails = [
           ...new Set(
             (locationRows || [])
-              .map((row) => (row?.driver_email || "").trim().toLowerCase())
+              .map((row) => normalizeDriverEmail(row?.driver_email))
               .filter(Boolean)
           ),
         ];
@@ -396,7 +377,7 @@ export default function Map() {
         }
 
         const vehicleMediaByEmail = (vehicleImageRows || []).reduce((acc, row) => {
-          const email = (row?.signeddriveremail || "").trim().toLowerCase();
+          const email = normalizeDriverEmail(row?.signeddriveremail);
           if (!email || acc[email]) return acc;
 
           acc[email] = {
@@ -407,76 +388,20 @@ export default function Map() {
           return acc;
         }, {});
 
-        const latestLocationByEmail = locationRows.reduce((acc, row) => {
-          const driverEmail = (row?.driver_email || "").trim().toLowerCase();
-          if (!driverEmail || acc[driverEmail]) return acc;
-
-          const lng = Number(row?.longitude);
-          const lat = Number(row?.latitude);
-          if (!Number.isFinite(lng) || !Number.isFinite(lat)) return acc;
-
-          acc[driverEmail] = [lng, lat];
-          return acc;
-        }, {});
-
-        const normalizedFromDrivers = driverRows
-          .map((driver) => {
-            const contractKey = String(driver?.contractid || "");
-            const contractEmails = signedEmailsByContract[contractKey] || [];
-
-            const driverEmail =
-              (driver?.email || "").trim().toLowerCase() ||
-              contractEmails[0] ||
-              "";
-
-            const driverMedia = vehicleMediaByEmail[driverEmail] || {};
-
-            const latestCoords = driverEmail ? latestLocationByEmail[driverEmail] : null;
-
-            const fallbackLng = Number(driver?.lan);
-            const fallbackLat = Number(driver?.lat);
-            const hasFallbackCoords = Number.isFinite(fallbackLng) && Number.isFinite(fallbackLat);
-            const fallbackCoords = hasFallbackCoords ? [fallbackLng, fallbackLat] : null;
-
-            const coords = latestCoords || fallbackCoords;
-            if (!coords) return null;
-
-            return {
-              id: driver.id,
-              fullName: driver?.name || DEFAULT_DRIVER_INFO.fullName,
-              activeContractName:
-                campaignNameById[driver.contractid] || DEFAULT_DRIVER_INFO.activeContractName,
-              coords,
-              carPhotoLeft: driverMedia.left || DEFAULT_DRIVER_INFO.carPhotoLeft,
-              carPhotoRight: driverMedia.right || DEFAULT_DRIVER_INFO.carPhotoRight,
-            };
-          })
-          .filter(Boolean);
-
-        const normalizedFromLocations = Object.entries(latestLocationByEmail).map(
-          ([email, coords], index) => {
-            const driverMedia = vehicleMediaByEmail[email] || {};
-
-            return {
-              id: `location-${email || index}`,
-              fullName: email || DEFAULT_DRIVER_INFO.fullName,
-              activeContractName: DEFAULT_DRIVER_INFO.activeContractName,
-              coords,
-              carPhotoLeft: driverMedia.left || DEFAULT_DRIVER_INFO.carPhotoLeft,
-              carPhotoRight: driverMedia.right || DEFAULT_DRIVER_INFO.carPhotoRight,
-            };
+        const normalizedDrivers = buildMapDrivers(
+          driverRows, signedContractRows, locationRows, campaignNameById, vehicleMediaByEmail, {
+            fullName: DEFAULT_DRIVER_INFO.fullName,
+            activeContractName: DEFAULT_DRIVER_INFO.activeContractName,
+            carPhotoLeft: DEFAULT_DRIVER_INFO.carPhotoLeft,
+            carPhotoRight: DEFAULT_DRIVER_INFO.carPhotoRight,
           }
         );
-
-        const normalizedDrivers =
-          normalizedFromDrivers.length > 0 ? normalizedFromDrivers : normalizedFromLocations;
 
         setDriversData(normalizedDrivers);
 
         if (normalizedDrivers.length) {
           driverCoordsRef.current = normalizedDrivers[0].coords;
           setDriverInfo((prev) => ({ ...prev, ...normalizedDrivers[0] }));
-          // console.log("Driver data updated:", normalizedDrivers);
         }
       } finally {
         isFetching = false;

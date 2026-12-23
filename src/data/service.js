@@ -1,4 +1,5 @@
 import { supabase } from "./supabase";
+import { normalizeDriverEmail } from "./driverLocations";
 
 // ==================== AUTH ====================
 
@@ -301,66 +302,46 @@ export const getCampaignVehicleAssignments = async (campaignIds, signedContracts
 };
 
 export const getLatestDriverLocationsByEmails = async (driverEmails) => {
-  const trimmedEmails = (driverEmails || [])
-    .map((email) => (email || "").trim().toLowerCase())
-    .filter(Boolean);
+  const trimmedEmails = [...new Set((driverEmails || []).map(normalizeDriverEmail).filter(Boolean))];
 
   if (!trimmedEmails.length) {
     return { data: [], error: null };
   }
 
-  // Some environments use recorded_at, others only keep bare coordinates.
-  let response = await supabase
+  const emailFilter = trimmedEmails.map((email) =>
+    `driver_email.ilike."${email.replace(/[\\%_"]/g, (character) => `\\${character}`)}"`
+  ).join(",");
+  const query = () => supabase
     .from("driver_location_updates")
     .select("driver_email, latitude, longitude")
-    .in("driver_email", trimmedEmails)
-    .order("recorded_at", { ascending: false });
+    .or(emailFilter);
 
-  if (!response.error) {
-    return response;
-  }
+  let response = await query().order("recorded_at", { ascending: false });
+  if (!response.error) return response;
+  if (response.error.code !== "PGRST204" && response.error.code !== "42703") return response;
 
-  response = await supabase
-    .from("driver_location_updates")
-    .select("driver_email, latitude, longitude")
-    .in("driver_email", trimmedEmails)
-    .order("created_at", { ascending: false });
+  response = await query().order("created_at", { ascending: false });
+  if (!response.error) return response;
+  if (response.error.code !== "PGRST204" && response.error.code !== "42703") return response;
 
-  if (!response.error) {
-    return response;
-  }
-
-  return supabase
-    .from("driver_location_updates")
-    .select("driver_email, latitude, longitude")
-    .in("driver_email", trimmedEmails);
+  return query();
 };
 
 export const getLatestDriverLocations = async () => {
-  let response = await supabase
-    .from("driver_location_updates")
-    .select("driver_email, latitude, longitude")
-    .order("recorded_at", { ascending: false })
-    .limit(200);
-
-  if (!response.error) {
-    return response;
-  }
-
-  response = await supabase
-    .from("driver_location_updates")
-    .select("driver_email, latitude, longitude")
-    .order("created_at", { ascending: false })
-    .limit(200);
-
-  if (!response.error) {
-    return response;
-  }
-
-  return supabase
+  const query = () => supabase
     .from("driver_location_updates")
     .select("driver_email, latitude, longitude")
     .limit(200);
+
+  let response = await query().order("recorded_at", { ascending: false });
+  if (!response.error) return response;
+  if (response.error.code !== "PGRST204" && response.error.code !== "42703") return response;
+
+  response = await query().order("created_at", { ascending: false });
+  if (!response.error) return response;
+  if (response.error.code !== "PGRST204" && response.error.code !== "42703") return response;
+
+  return query();
 };
 
 export const getDriverDistancesByContractIds = (contractIds) =>

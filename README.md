@@ -81,7 +81,7 @@
 
 Функциональность:
 - Active zone приходит из active_zone и рисуется как Polygon.
-- Водители берутся из driver_location_updates (latitude/longitude), с fallback логикой.
+- Водители берутся из `driver_location_updates` (`driver_email`, `latitude`/`longitude`); если координат нет, используются `drivers.lat`/`drivers.lan`. Карта запрашивает только email, связанные с кампаниями текущего пользователя. Миграция `20260916000000_campaign_owner_driver_locations.sql` разрешает владельцу кампании чтение локаций связанных водителей при включённом RLS; доступ к чужим локациям не предоставляется.
 - Фото авто для карточки водителя подгружаются из vehicles.left_img/right_img по vehicles.signeddriveremail.
 - Поддерживается Realtime-подписка на изменения водителей/кампаний/локаций.
 - Камера карты центрируется по active zone.
